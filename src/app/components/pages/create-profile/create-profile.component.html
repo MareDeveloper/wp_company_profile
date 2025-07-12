@@ -1,0 +1,385 @@
+<app-navbar-style-one></app-navbar-style-one>
+
+<div class="inner-banner inner-bg10">
+    <div class="container">
+        <div class="inner-title text-center">
+            <h3>Kreiraj Profil</h3>
+            <ul>
+                <li><a href="/">Početna</a></li>
+                <li><i class='bx bx-chevron-right'></i></li>
+                <li>Kompanija +</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<section class="checkout-area pt-100 pb-70">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12 col-md-12">
+                <div class="checkout-user">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Polja označena * su obavezna. Ako Vam je potrebna pomoc posetite stranicu <a routerLink="/profile-setup">Uputstvo za kreiranje profila</a></span>
+                </div>
+
+                <!-- <div class="checkout-user" *ngIf="emptyFieldsRequired">
+                    <i class="fas fa-circle-exclamation"></i> <i class="fa-solid fa-circle-exclamation"></i>
+                    <span >{{emptyFieldsRequired}}</span>
+                </div> -->
+            </div>
+        </div>
+
+        <form id="contactForm" #profileForm="ngForm" (ngSubmit) = "onSubmit(profileForm)">
+            <div class="row">
+                <div class="col-lg-6 col-md-12">
+                    <div class="billing-details">
+                        <h3 class="title">PODACI O KOMPANIJI</h3>
+
+                        <div class="row">
+                            <div class="col-lg-12 col-md-12">
+                                <div class="form-group">
+                                    <label for="country">Drzava <span class="required">*</span></label>
+                                    
+                                    <div class="select-box">
+                                        <select id="company_country"
+                                            name="company_country"
+                                            [(ngModel)]="selectedCountry"
+                                            required
+                                            #company_country_select="ngModel"
+                                            [class.invalid-field]="shouldShowNgModelError('company_country_select')">
+                                                <option value="">-- Izaberite državu --</option>
+                                                <option *ngFor="let country of countries" [value]="country.name">{{ country.name }}</option>
+                                        </select>
+                                    </div>
+                                    <!-- <div *ngIf="shouldShowError('company_country')" class="error-message">
+                                        Drzava je obavezno polje.
+                                      </div> -->
+                                </div>
+                            </div>
+
+                             <div class="col-lg-12 col-md-12">
+                                <div class="form-group">
+                                    <label for="category">Poslovna kategorija <span class="required">*</span></label>
+                                    <div class="select-box">
+                                        <select id="company_category"
+                                            name="company_category"
+                                            [(ngModel)]="selectedCategory"
+                                            required
+                                            #company_category_select="ngModel"
+                                            [class.invalid-field]="shouldShowNgModelError('company_category_select')">
+                                                <option value="">-- Izaberite Kategoriju --</option>
+                                                <option *ngFor="let business of bussinesCategory" [value]="business.name">{{ business.name }}</option>
+                                        </select>
+                                    </div>
+                                    <!-- <div *ngIf="shouldShowError('company_category')" class="error-message">
+                                        Poslovna kategorija je obavezno polje.
+                                      </div> -->
+                                </div>
+                            </div>
+
+                            <div class="col-lg-6 col-md-6">
+                                <div class="form-group">
+                                    <label for="name">Ime <span class="required">*</span></label>
+                                    <input 
+                                        type="text" 
+                                        id="company_first_name" 
+                                        name="company_first_name" 
+                                        class="form-control"
+                                        #company_first_name="ngModel"
+                                        [(ngModel)]="profileForm.value.company_first_name"
+                                        required
+                                        [class.invalid-field]="shouldShowNgModelError('company_first_name')">
+                                </div>
+                                <!-- <div *ngIf="shouldShowError('company_first_name')" class="error-message">
+                                    Ime je obavezno polje.
+                                  </div> -->
+                            </div>
+
+                            <div class="col-lg-6 col-md-6">
+                                <div class="form-group">
+                                    <label for="lastName">Prezime <span class="required">*</span></label>
+                                    <input 
+                                        type="text" 
+                                        id="company_last_name" 
+                                        name="company_last_name"
+                                        #company_last_name="ngModel"
+                                        [(ngModel)]="profileForm.value.company_last_name"
+                                        required
+                                        class="form-control" 
+                                        [class.invalid-field]="shouldShowNgModelError('company_last_name')">
+                                </div>
+                                <!-- <div *ngIf="shouldShowError('company_last_name')" class="error-message">
+                                    Prezime je obavezno polje.
+                                  </div> -->
+                            </div>
+
+                            <div class="col-lg-12 col-md-6">
+                                <div class="form-group">
+                                    <label for="phone">Broj telefona <span class="required">*</span></label>
+                                    <input 
+                                        type="tel" 
+                                        id="company_phone" 
+                                        name="company_phone"
+                                        #company_phone="ngModel"
+                                        [(ngModel)]="profileForm.value.company_phone"
+                                        required
+                                        class="form-control" 
+                                        [class.invalid-field]="shouldShowNgModelError('company_phone')">
+                                </div>
+                                <!-- <div *ngIf="shouldShowError('company_phone')" class="error-message">
+                                    Telefon je obavezno polje.
+                                  </div> -->
+                            </div>
+
+                            <div class="col-lg-12 col-md-12">
+                                <div class="form-group">
+                                    <label for="companyName">Ime Kompanije <span class="required">*</span></label>
+                                    <input 
+                                        type="text" 
+                                        id="company_name" 
+                                        name="company_name"
+                                        #company_name="ngModel"
+                                        [(ngModel)]="profileForm.value.company_name"
+                                        required
+                                        class="form-control" 
+                                        [class.invalid-field]="shouldShowNgModelError('company_name')">
+                                </div>
+                                <!-- <div *ngIf="shouldShowError('company_name')" class="error-message">
+                                    Ime kompanije je obavezno polje.
+                                  </div> -->
+                            </div>
+
+                            <div class="col-lg-12 col-md-6">
+                                <div class="form-group">
+                                    <label>Vebsajt <span class="required">*</span></label>
+                                    <input 
+                                        type="url" 
+                                        id="company_website" 
+                                        name="company_website"
+                                        #company_website="ngModel"
+                                        [(ngModel)]="profileForm.value.company_website"
+                                        required
+                                        class="form-control" 
+                                        [class.invalid-field]="shouldShowNgModelError('company_website')">
+                                </div>
+                                <!-- <div *ngIf="shouldShowError('company_website')" class="error-message">
+                                    Vebsajt je obavezno polje
+                                  </div> -->
+                            </div>
+
+                            <div class="col-lg-12 col-md-6">
+                                <div class="form-group">
+                                    <label>Adresa kompanije <span class="required">*</span></label>
+                                    <input 
+                                        type="text" 
+                                        id="company_address" 
+                                        name="company_address"
+                                        #company_address="ngModel"
+                                        [(ngModel)]="profileForm.value.company_address"
+                                        required
+                                        class="form-control" 
+                                        [class.invalid-field]="shouldShowNgModelError('company_address')">
+                                </div>
+                                <!-- <div *ngIf="shouldShowError('company_address')" class="error-message">
+                                    Adresa kompanije je obavezno polje.
+                                  </div> -->
+                            </div>
+
+                            <div class="col-lg-6 col-md-6">
+                                <div class="form-group">
+                                    <label> Grad / Opština <span class="required">*</span></label>
+                                    <input 
+                                        type="text" 
+                                        id="company_city" 
+                                        name="company_city"
+                                        #company_city="ngModel"
+                                        [(ngModel)]="profileForm.value.company_city"
+                                        required
+                                        class="form-control" 
+                                        [class.invalid-field]="shouldShowNgModelError('company_city')">
+                                </div>
+                                <!-- <div *ngIf="shouldShowError('company_city')" class="error-message">
+                                    Grad je obavezno polje.
+                                  </div> -->
+                            </div>
+
+                            <div class="col-lg-12 col-md-6">
+                                <div class="form-group">
+                                    <label>PIB <span class="required">*</span></label>
+                                    <input 
+                                        type="number" 
+                                        id="company_pib" 
+                                        name="company_pib"
+                                        #company_pib="ngModel"
+                                        [(ngModel)]="profileForm.value.company_pib"
+                                        required
+                                        class="form-control" 
+                                        [class.invalid-field]="shouldShowNgModelError('company_pib')">
+                                </div>
+                                <!-- <div *ngIf="shouldShowError('company_pib')" class="error-message">
+                                    Pib je obavezno polje.
+                                  </div> -->
+                            </div>
+
+                            <div class="col-lg-6 col-md-6">
+                                <div class="form-group">
+                                    <label>E-mail adresa <span class="required">*</span></label>
+                                    <input 
+                                        type="email" 
+                                        id="company_email" 
+                                        name="company_email"
+                                        #company_email="ngModel"
+                                        [(ngModel)]="profileForm.value.company_email"
+                                        required
+                                        class="form-control" 
+                                        [class.invalid-field]="shouldShowNgModelError('company_email')">
+                                </div>
+                                <!-- <div *ngIf="shouldShowError('company_email')" class="error-message">
+                                    Email je obavezno polje.
+                                  </div> -->
+                            </div>
+
+                            <div class="col-lg-12 col-md-12">
+                                <div class="form-group">
+                                    <label>O Kompaniji <span class="required">*</span></label>
+                                    <textarea 
+                                        id="notes" 
+                                        name="company_about"
+                                        #company_about="ngModel"
+                                        [(ngModel)]="profileForm.value.company_about"
+                                        required
+                                        cols="30" rows="5" 
+                                        placeholder="O Kompaniji" 
+                                        class="form-message" 
+                                        [class.invalid-field]="shouldShowNgModelError('company_about')">
+                                    </textarea>
+                                </div>
+                                <!-- <div *ngIf="shouldShowError('company_about')" class="error-message">
+                                    O Kompaniji je obavezno polje.
+                                  </div> -->
+                            </div>
+
+                            <div class="col-lg-12 col-md-12">
+                                <div class="form-group">
+                                    <label>Ponuda Kompanije <span class="required">*</span></label>
+                                    <textarea 
+                                        id="notes" 
+                                        name="company_offers"
+                                        #company_offers="ngModel"
+                                        [(ngModel)]="profileForm.value.company_offers"
+                                        required
+                                        cols="30" rows="5" 
+                                        placeholder="O Kompaniji" 
+                                        class="form-message" 
+                                        [class.invalid-field]="shouldShowNgModelError('company_offers')">
+                                    </textarea>
+                                </div>
+                                <!-- <div *ngIf="shouldShowError('company_offers')" class="error-message">
+                                    Ponuda kompanije je obavezno polje.
+                                  </div> -->
+                            </div>
+
+                            <div class="col-lg-12 col-md-12">
+                                <div class="form-group">
+                                    <label>Potraznja Kompanije</label>
+                                    <textarea 
+                                        id="notes" 
+                                        name="company_buy"
+                                        #company_buy="ngModel"
+                                        [(ngModel)]="profileForm.value.company_buy"
+                                        required
+                                        cols="30" rows="5" 
+                                        placeholder="O Kompaniji" 
+                                        class="form-message" 
+                                        [ngClass]="{'is-invalid': shouldShowNgModelError('company_buy')}">
+                                    </textarea>
+                                </div>
+                            </div>
+
+                            <div class="form-group" [ngClass]="{'is-invalid': shouldShowFileError('company_logo_img')}">
+                                <label>Logo Kompanije <span class="required">*</span></label>
+                                <input 
+                                type="file" 
+                                (change)="onFileChange($event, 'company_logo_img')" 
+                                class="form-control" accept="image/*" >
+                                <hr>
+                                <p class="text-xs text-gray-500 mt-1" *ngIf="companyLogoFile">Selected: {{ companyLogoFile.name }} ({{ (companyLogoFile.size / 1024 / 1024) | number:'1.2-2' }} MB)</p>
+                            </div>
+
+                            <div class="form-group" [ngClass]="{'is-invalid': shouldShowFileError('company_cover_img')}">
+                                <label>Slika profila kompanije <span class="required">*</span></label>
+                                <input type="file" 
+                                (change)="onFileChange($event, 'company_cover_img')" 
+                                class="form-control"
+                                accept="image/*">
+                                <hr>
+                                <p class="text-xs text-gray-500 mt-1" *ngIf="companyCoverFile">Selected: {{ companyCoverFile.name }} ({{ (companyCoverFile.size / 1024 / 1024) | number:'1.2-2' }} MB)</p>
+                            </div>
+
+                            <div class="col-lg-12 col-md-12">
+                                <div class="form-group">
+                                    <label for="profile">Tip Profila <span class="required">*</span></label>
+                                    <div class="select-box">
+                                        <select id="company_profile"
+                                            name="company_profile"
+                                            [(ngModel)]="selectedProfile"
+                                            required
+                                            #company_profile_select="ngModel"
+                                            [class.invalid-field]="shouldShowNgModelError('company_profile_select')">
+                                            <option value="">-- Izaberite državu --</option>
+                                            <option *ngFor="let profile of profiles" [value]="profile.name">{{ profile.name }}</option>
+                                        </select>
+                                    </div>
+                                    <!-- <div *ngIf="shouldShowError('company_profile_type')" class="error-message">
+                                        Tip profila je obavezno polje.
+                                      </div> -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6 col-md-12">
+                    <div class="order-details">
+                        <div class="order-table table-responsive">
+                            <h3>VAŠA KUPOVINA</h3>
+                            <table class="table table-bordered">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Tip Profila</th>
+                                        <th scope="col">Ukupno</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="product-name">
+                                            <a routerLink="/profile-type"></a>
+                                        </td>
+                                        <td class="product-total">
+                                            <span class="subtotal-amount">€55.00</span>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="payment-box">
+                            <div class="payment-method">
+                                <p>
+                                    <input type="radio" id="direct-bank-transfer" name="radio-group" checked>
+                                    <label for="direct-bank-transfer">Direktni Bankovni Transfer</label>
+                                    Make your payment directly into our bank account. Please use your Order
+                                    ID as the payment reference. Your order will not be shipped until the funds have cleared in our account.</p>
+                                <p>
+                                    <input type="radio" id="paypal" name="radio-group">
+                                    <label for="paypal">PayPal</label>
+                                </p>
+                            </div>
+                            <button type="submit" class="default-btn  user-all-btn">Nastavi sa Kupovinom</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</section>

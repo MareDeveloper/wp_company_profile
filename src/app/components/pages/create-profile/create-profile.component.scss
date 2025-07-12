@@ -1,0 +1,7 @@
+.invalid-field {
+  border: 1px solid red !important;
+}
+
+.is-invalid .form-control {
+  border: 1px solid red;
+}
