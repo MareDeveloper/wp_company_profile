@@ -1,19 +1,9 @@
 import { Component, OnInit, ElementRef, ViewChild } from '@angular/core';
-import { FormBuilder, FormGroup, Validators, NgForm } from '@angular/forms';
+import { FormBuilder, Validators, FormGroup } from '@angular/forms';
+import { firstValueFrom } from 'rxjs';
 import { Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { ProfileService } from 'src/app/profile.service';
-import { map, forkJoin } from 'rxjs';
-
-interface Country {
-  id: number,
-  name: string
-}
-
-interface category {
-  id: number
-  name: string
-}
 
 @Component({
   selector: 'app-create-profile',
@@ -22,11 +12,7 @@ interface category {
 })
 export class CreateProfileComponent implements OnInit {
 
-  // profileForm!: FormGroup;
-  selectedCountry: string = ''
-  selectedCategory: string = ''
-  selectedProfile: string = ''
-  @ViewChild('country') country!: ElementRef;
+  profileForm!: FormGroup;
 
   countries = [
     { id: 1, name: 'Srbija' },
@@ -75,180 +61,109 @@ export class CreateProfileComponent implements OnInit {
     { id: 3, name: 'Premium' }
   ];
 
-  // imageFiles: { [key: string]: File } = {};
-  companyLogoFile: File | null = null;
-  companyCoverFile: File | null = null;
+  logoFile: File | null = null;
+  coverFile: File | null = null;
 
-  submitted = false;
-  isCompanyLogoRequiredError: boolean = false;
-  isCompanyCoverRequiredError: boolean = false;
+  loading = false;
+  successMsg = '';
+  errorMsg = '';
 
   constructor(
     private fb: FormBuilder,
-    private profileService: ProfileService,
-    private toastr: ToastrService,
-    private router: Router
+    private profile: ProfileService
   ) {}
 
   ngOnInit(): void {
-    // this.profileForm = this.fb.group({
-    //   company_country: ['', Validators.required],
-    //   company_category: ['', Validators.required],
-    //   company_first_name: ['', Validators.required],
-    //   company_last_name: ['', Validators.required],
-    //   company_phone: ['', Validators.required],
-    //   company_name: ['', Validators.required],
-    //   company_website: ['', Validators.required],
-    //   company_address: ['', Validators.required],
-    //   company_city: ['', Validators.required],
-    //   company_pib: ['', Validators.required],
-    //   company_email: ['', Validators.required],
-    //   company_about: ['', Validators.required],
-    //   company_offers: ['', Validators.required],
-    //   company_profile_type: ['', Validators.required],
-    //   company_logo_img: [null, Validators.required],
-    //   company_cover_img: [null, Validators.required],
-    //   company_buying: ['']
-    // });
+    this.profileForm = this.fb.group({
+      company_country: ['', Validators.required],
+      company_category: ['', Validators.required],
+      company_first_name: ['', Validators.required],
+      company_last_name: ['', Validators.required],
+      company_phone: ['', Validators.required],
+      company_name: ['', Validators.required],
+      company_website: ['', Validators.required],
+      company_address: ['', Validators.required],
+      company_city: ['', Validators.required],
+      company_pib: ['', Validators.required],
+      company_email: ['', [Validators.required, Validators.email]],
+      company_about: ['', Validators.required],
+      company_offers: ['', Validators.required],
+      company_profile_type: ['', Validators.required],
+      company_logo_img: [null, Validators.required],
+      company_cover_img: [null, Validators.required],
+      company_buying: ['']
+    });
+
+    this.profileForm.statusChanges.subscribe(() => {
+      if (this.profileForm.invalid) {
+        const invalid = Object.entries(this.profileForm.controls)
+          .filter(([_, ctrl]) => ctrl.invalid)
+          .map(([name, ctrl]) => ({ name, errors: ctrl.errors }));
+        console.log('Nevalidna polja:', invalid);
+      }
+    });
   }
 
-  onSubmit(form: NgForm): void {
-    this.submitted = true
+   onSelectFile(type: 'logo' | 'cover', evt: Event) {
+    const f = (evt.target as HTMLInputElement).files?.[0] ?? null;
+    if (!f) return;
 
-    this.isCompanyLogoRequiredError = !this.companyLogoFile;
-    this.isCompanyCoverRequiredError = !this.companyCoverFile;
+    if (type === 'logo') {
+      this.logoFile = f;
+      this.profileForm.get('company_logo_img')?.setValue(f);
+    }
+    if (type === 'cover') {
+      this.coverFile = f;
+      this.profileForm.get('company_cover_img')?.setValue(f);
+    } 
+  }
 
-    if (form.valid && !this.isCompanyLogoRequiredError && !this.isCompanyCoverRequiredError) {
+  onSelectChange(ctrlName: string, evt: Event) {
+    const value = (evt.target as HTMLSelectElement).value;
+    const ctrl  = this.profileForm.get(ctrlName);
+    ctrl?.setValue(value);
+    ctrl?.markAsDirty();
+  }
 
-      if(this.companyLogoFile && this.companyCoverFile) {
-        console.log('Company Logo File:', this.companyLogoFile.name, this.companyLogoFile);
-        console.log('Company Logo File:', this.companyCoverFile.name, this.companyCoverFile);
-
-        this.profileService.uploadMedia(this.companyLogoFile)
-        this.profileService.uploadMedia(this.companyCoverFile)
-      }
-       else {
-        console.warn('No company logo and cover images selected.');
-      }
-      console.log('Selected Country Name:', this.selectedCountry);
-      console.log('Selected Country Name:', this.selectedCategory);
-
-      this.profileService.createProfileBasic(form)
-
-      console.log('Form Submitted!', form.value);
-    } else {
-      console.log('Form is invalid. Please fill out all required fields.');
-       Object.keys(form.controls).forEach(key => {
-        const control = form.controls[key];
-        control.markAsTouched();
-      });
+  async onSubmit() {
+    if(this.profileForm.invalid || !this.logoFile || !this.coverFile) {
+      return;
     }
 
-   
+    this.loading = true
+    this.errorMsg = ''
+    this.successMsg = 'Uspesno kreiranje profila'
 
-    // this.submitted = true;
-
-    // console.log('Form status:', this.profileForm.status);
-    // console.log('Form values:', this.profileForm.value);
-
-    // if (this.profileForm.invalid) {
-    //   this.profileForm.markAllAsTouched();
-    //   this.toastr.error('Molimo popunite sva obavezna polja.');
-    //   return;
-    // }
-
-    // const formValue = this.profileForm.value;
-    // console.log(this.profileForm.value)
-
-    // const uploads = Object.keys(this.imageFiles).map(key =>
-    //   this.profileService.uploadMedia(this.imageFiles[key]).pipe(
-    //     map(res => ({ key, id: res.id }))
-    //   )
-    // );
-
-    // forkJoin(uploads).subscribe({
-    //   next: uploadResults => {
-    //     const mediaIds: { [key: string]: number } = {};
-    //     uploadResults.forEach(upload => {
-    //       mediaIds[upload.key] = upload.id;
-    //     });
-
-    //     const finalData = {
-    //       ...formValue,
-    //       company_cover: mediaIds.company_cover_img,
-    //       company_logo_img: mediaIds.company_logo_img
-    //     };
-
-    //     this.profileService.createProfileBasic(finalData).subscribe({
-    //       next: res => {
-    //         this.toastr.success('Profil uspešno kreiran!');
-    //         this.router.navigate(['/']);
-    //       },
-    //       error: err => {
-    //         console.error(err);
-    //         this.toastr.error('Greška prilikom kreiranja profila.');
-    //       }
-    //     });
-    //   },
-    //   error: err => {
-    //     console.error('Upload greška:', err);
-    //     this.toastr.error('Greška prilikom slanja slika.');
-    //   }
-    // });
-  }
-
-  onFileChange(event: Event, fieldName: string): void {
-    const inputElement = event.target as HTMLInputElement;
-    if (inputElement.files && inputElement.files.length > 0) {
-      const file = inputElement.files[0]; // Get the first selected file
-
-      switch (fieldName) {
-        case 'company_logo_img':
-          this.companyLogoFile = file;
-          this.isCompanyLogoRequiredError = false;
-          console.log('Company logo selected:', file.name);
-          break;
-        case 'company_cover_img':
-          this.companyCoverFile = file;
-          this.isCompanyCoverRequiredError = false;
-          console.log('Company cover selected:', file.name);
-          break;
-        // You can add more cases for other file inputs if you have them
-        // case 'gallery_image_1':
-        //   this.companyGalleryImages[0] = file;
-        //   break;
-        default:
-          console.warn('Unknown file input field:', fieldName);
-          break;
-      }
-    } else {
-      // If no file is selected (e.g., user opened dialog and cancelled)
-      switch (fieldName) {
-        case 'company_logo_img':
-          this.companyLogoFile = null;
-          this.isCompanyLogoRequiredError = true;
-          console.log('Company logo deselected.');
-          break;
-        
-        case 'company_cover_img':
-          this.companyCoverFile = null;
-          this.isCompanyCoverRequiredError = true;
-          console.log('Company cover deselected.');
-          break;
+    try {
+      const uploads: { [k: string]: any } = {};
+    for (const [key, file] of [
+      ['logo', this.logoFile],
+      ['cover', this.coverFile],
+    ] as const) {
+      if (file) {
+        const res  = await firstValueFrom(this.profile.uploadMedia(file));
+        uploads[key] = res.id;
       }
     }
-  }
 
+    const dto = {
+      ...this.profileForm.value,
+      company_logo_id: uploads.logo,
+      company_cover_id: uploads.cover,
+    };
 
-  shouldShowNgModelError(control: any): boolean { // Renamed for clarity vs file error
-    return control.invalid && (control.dirty || control.touched || this.submitted);
+    await firstValueFrom(this.profile.createProfileBasic(dto));
+    console.log('Profile data: ',  dto)
+    this.successMsg = 'Profil je uspešno sačuvan!';
+    console.log(this.successMsg)
+    this.profileForm.reset();
+    this.logoFile = this.coverFile = null;
+    } catch (err: any) {
+      console.error(err);
+      this.errorMsg = 'Greška pri slanju: ' + (err.error?.message ?? err.statusText);
+      console.error(this.errorMsg)
+    } finally {
+      this.loading = false;
+    }
   }
-
-  shouldShowFileError(fieldName: string): boolean {
-  if (fieldName) {
-    return this.isCompanyLogoRequiredError && this.submitted;
-  }
-  return false;
 }
-}
-

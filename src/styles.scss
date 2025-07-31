@@ -6832,9 +6832,40 @@ Back To Top Button
         color: #fff;
     }
 }
-/*==============================
-Back To Top Button 
-=================================*/
+
+
+/* =============================
+Toastr
+================================*/
+.toast-center-center {
+  top: 10% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+}
+
+.toast-success {
+  background-color: #007bff !important; /* Bootstrap blue */
+  color: #fff !important;
+  font-weight: 500;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+  text-align: center;
+  border-radius: 6px;
+  padding: 20px;
+}
+
+.toast-title {
+  font-weight: bold;
+}
+
+.toast-error {
+  background-color: #ff0019 !important; // Klasična Bootstrap crvena
+  color: #fff !important;
+  font-weight: 500;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+  text-align: center;
+  border-radius: 6px;
+  padding: 20px;
+}
 
 /*==============================
 Animation  CSS 

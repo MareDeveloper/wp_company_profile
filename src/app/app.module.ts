@@ -32,6 +32,8 @@ import { BlogComponent } from './components/pages/blog/blog.component';
 import { BlogDetailsComponent } from './components/pages/blog-details/blog-details.component';
 import { ContactComponent } from './components/pages/contact/contact.component';
 import { CreateProfileComponent } from './components/pages/create-profile/create-profile.component';
+import { ForgotPasswordComponent } from './components/pages/forgot-password/forgot-password.component';
+import { ResetPasswordComponent } from './components/pages/reset-password/reset-password.component';
 
 // SETUP
 import { JwtInterceptor } from './jwt.interceptor';
@@ -72,7 +74,9 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
     BlogComponent,
     BlogDetailsComponent,
     ContactComponent,
-    CreateProfileComponent
+    CreateProfileComponent,
+    ForgotPasswordComponent,
+    ResetPasswordComponent
   ],
   imports: [
     BrowserModule,
@@ -82,10 +86,10 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
     ReactiveFormsModule,
     BrowserAnimationsModule,
     ToastrModule.forRoot({
-      positionClass: 'toast-bottom-right',
+      positionClass: 'toast-center-center',
       timeOut: 3000,
       closeButton: true,
-      progressBar: true
+      progressBar: true,
     })
   ],
   providers: [

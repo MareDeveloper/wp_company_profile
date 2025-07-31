@@ -345,6 +345,6 @@
     new WOW().init();
 
     // Nice Select JS
-    $('select').niceSelect();
+    // $('select').niceSelect();
 
 })(jQuery);

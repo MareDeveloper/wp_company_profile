@@ -13,35 +13,49 @@ export class LoginRegisterComponent implements OnInit {
   username = ''
   email = ''
   password = ''
-  pib: number
+  rememberMe = false
   successMessage: string | null = null;
+  errorMessage: string
   loading = false
 
   constructor(private authService: AuthService, private router: Router, private toaser: ToastrService) { }
 
   ngOnInit(): void {
+    this.monitorUserActivity();
   }
 
   onLogin(): void {
     this.loading = true
 
     if(!this.email || !this.password) {
-      this.toaser.error('Morate uneti email i password.')
+      this.errorMessage = 'Morate uneti email i lozinku'
       this.loading = false
       return;
     }
 
-    this.authService.login(this.email, this.password).subscribe({
+
+
+    this.authService.login(this.email, this.password, this.rememberMe).subscribe({
       next: (response) => {
-        this.loading = false
-        console.log('Loggin successful ', response)
-        this.toaser.success('Uspesno ste se prijavili.', 'Prijava')
-        this.router.navigate(['/'])
+        this.loading = false;
+
+        const storage = this.rememberMe ? localStorage : sessionStorage;
+        storage.setItem('jwt_token', response.token);
+        storage.setItem('lastActivity', Date.now().toString());
+
+        this.toaser.success('Uspesno ste se prijavili.', 'Prijava');
+        this.router.navigate(['/']);
       },
       error: (error) => {
-        console.error('Login failed ', error)
-        this.toaser.error('Doslo je do greske prilikom pristupanja aplikaciji. Pokusajte ponovo', 'Greska')
-        this.loading = false
+        this.loading = false;
+        if (error.error?.code === '[jwt_auth] incorrect_password') {
+          this.errorMessage = 'Pogrešan email ili lozinka.';
+        } else if (error.error?.code === '[jwt_auth] invalid_username') {
+          this.errorMessage = 'Ne postoji korisnik sa tim emailom.';
+        } else {
+          this.errorMessage = 'Došlo je do greške. Pokušajte ponovo.';
+        }
+
       }
     });
   }
@@ -50,13 +64,13 @@ export class LoginRegisterComponent implements OnInit {
     this.successMessage = null
     this.loading = true
 
-    if(!this.username || !this.email || !this.password || !this.pib) {
-      this.toaser.error('Sva polja su obavezna.')
+    if(!this.username || !this.email || !this.password) {
+      this.errorMessage = 'Sva polja su obavezna.'
       this.loading = false
       return;
     }
 
-    this.authService.register(this.username, this.email, this.password, this.pib).subscribe({
+    this.authService.register(this.username, this.email, this.password).subscribe({
       next: (response) => {
         console.log('Registration successful ', response)
         this.toaser.success('Uspesna registracija! Sada se mozete prijaviti.', 'Registracija')
@@ -65,9 +79,32 @@ export class LoginRegisterComponent implements OnInit {
       },
       error: (error) => {
         console.error('Registracija neuspesna: ', error)
-        this.toaser.error('Neocekivana greska prilikom registracije', 'Greska')
+        this.errorMessage ='Neocekivana greska prilikom registracije.'
         this.loading = false
       }
     })
   }
+
+  monitorUserActivity() {
+  const timeout = 30 * 60 * 1000; // 30 minuta
+
+  const updateActivity = () => {
+    const storage = localStorage.getItem('token') ? localStorage : sessionStorage;
+    storage.setItem('lastActivity', Date.now().toString());
+  };
+
+  ['click', 'mousemove', 'keydown', 'scroll'].forEach(event => {
+    window.addEventListener(event, updateActivity);
+  });
+
+  setInterval(() => {
+    const storage = localStorage.getItem('token') ? localStorage : sessionStorage;
+    const lastActivity = parseInt(storage.getItem('lastActivity') || '0', 10);
+    if (Date.now() - lastActivity > timeout) {
+      storage.removeItem('token');
+      storage.removeItem('lastActivity');
+      this.router.navigate(['/login-register']);
+    }
+  }, 60 * 1000); // Provera na svakih 1 minut
+}
 }

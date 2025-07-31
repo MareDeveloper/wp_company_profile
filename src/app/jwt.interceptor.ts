@@ -16,7 +16,7 @@ export class JwtInterceptor implements HttpInterceptor {
   intercept(request: HttpRequest<unknown>, next: HttpHandler): Observable<HttpEvent<unknown>> {
     const token = this.authService.getToken();
 
-    const wordpressApiBase = 'https://company.companyprofile.online/wp-json/'
+    const wordpressApiBase = 'https://cp.markodjokic.com/wp-json/'
     const isRegistrationEndpoint = request.url === `${wordpressApiBase}wp/v2/users`;
 
     // Check if token exists and if the request is to your backend URL

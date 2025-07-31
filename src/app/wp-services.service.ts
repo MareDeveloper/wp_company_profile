@@ -6,7 +6,7 @@ import { Observable } from 'rxjs';
   providedIn: 'root'
 })
 export class WpServicesService {
-  private backendUrl = "https://company.companyprofile.online//wp-json/wp/v2"
+  private backendUrl = "https://cp.markodjokic.com/wp-json/wp/v2"
 
   constructor(public http: HttpClient) { }
 
