@@ -18,8 +18,8 @@
         <div class="row">
             <div class="col-lg-12 col-md-12">
                 <div class="checkout-user">
-                    <i class="fas fa-sign-out-alt"></i>
-                    <span>Polja označena * su obavezna. Ako Vam je potrebna pomoc posetite stranicu <a routerLink="/profile-setup">Uputstvo za kreiranje profila</a></span>
+                    <i class="fas fa-info-circle"></i>
+                    <span> Polja označena * su obavezna. Ako Vam je potrebna pomoc posetite stranicu <a routerLink="/profile-setup">Uputstvo za kreiranje profila</a></span>
                 </div>
 
                 <!-- <div class="checkout-user" *ngIf="emptyFieldsRequired">
@@ -29,7 +29,7 @@
             </div>
         </div>
 
-        <form id="contactForm" #profileForm="ngForm" (ngSubmit) = "onSubmit(profileForm)">
+        <form id="contactForm" [formGroup]="profileForm" (ngSubmit)="onSubmit()">
             <div class="row">
                 <div class="col-lg-6 col-md-12">
                     <div class="billing-details">
@@ -41,14 +41,9 @@
                                     <label for="country">Drzava <span class="required">*</span></label>
                                     
                                     <div class="select-box">
-                                        <select id="company_country"
-                                            name="company_country"
-                                            [(ngModel)]="selectedCountry"
-                                            required
-                                            #company_country_select="ngModel"
-                                            [class.invalid-field]="shouldShowNgModelError('company_country_select')">
-                                                <option value="">-- Izaberite državu --</option>
-                                                <option *ngFor="let country of countries" [value]="country.name">{{ country.name }}</option>
+                                        <select id="company_country" formControlName="company_country" (change)="onSelectChange('company_country', $event)" class="form-control">
+                                                <option value="" disabled selected hidden>-- Izaberite državu --</option>
+                                                <option *ngFor="let country of countries" [ngValue]="country.name">{{ country.name }}</option>
                                         </select>
                                     </div>
                                     <!-- <div *ngIf="shouldShowError('company_country')" class="error-message">
@@ -62,11 +57,7 @@
                                     <label for="category">Poslovna kategorija <span class="required">*</span></label>
                                     <div class="select-box">
                                         <select id="company_category"
-                                            name="company_category"
-                                            [(ngModel)]="selectedCategory"
-                                            required
-                                            #company_category_select="ngModel"
-                                            [class.invalid-field]="shouldShowNgModelError('company_category_select')">
+                                            formControlName="company_category" class="form-control">
                                                 <option value="">-- Izaberite Kategoriju --</option>
                                                 <option *ngFor="let business of bussinesCategory" [value]="business.name">{{ business.name }}</option>
                                         </select>
@@ -82,13 +73,10 @@
                                     <label for="name">Ime <span class="required">*</span></label>
                                     <input 
                                         type="text" 
-                                        id="company_first_name" 
-                                        name="company_first_name" 
                                         class="form-control"
-                                        #company_first_name="ngModel"
-                                        [(ngModel)]="profileForm.value.company_first_name"
-                                        required
-                                        [class.invalid-field]="shouldShowNgModelError('company_first_name')">
+                                        id="company_first_name" 
+                                        formControlName="company_first_name" 
+                                        >
                                 </div>
                                 <!-- <div *ngIf="shouldShowError('company_first_name')" class="error-message">
                                     Ime je obavezno polje.
@@ -99,14 +87,11 @@
                                 <div class="form-group">
                                     <label for="lastName">Prezime <span class="required">*</span></label>
                                     <input 
-                                        type="text" 
+                                        type="text"
+                                        class="form-control"
                                         id="company_last_name" 
-                                        name="company_last_name"
-                                        #company_last_name="ngModel"
-                                        [(ngModel)]="profileForm.value.company_last_name"
-                                        required
-                                        class="form-control" 
-                                        [class.invalid-field]="shouldShowNgModelError('company_last_name')">
+                                        formControlName="company_last_name"
+                                        >
                                 </div>
                                 <!-- <div *ngIf="shouldShowError('company_last_name')" class="error-message">
                                     Prezime je obavezno polje.
@@ -117,14 +102,10 @@
                                 <div class="form-group">
                                     <label for="phone">Broj telefona <span class="required">*</span></label>
                                     <input 
-                                        type="tel" 
-                                        id="company_phone" 
-                                        name="company_phone"
-                                        #company_phone="ngModel"
-                                        [(ngModel)]="profileForm.value.company_phone"
-                                        required
+                                        type="tel"
                                         class="form-control" 
-                                        [class.invalid-field]="shouldShowNgModelError('company_phone')">
+                                        id="company_phone" 
+                                        formControlName="company_phone">
                                 </div>
                                 <!-- <div *ngIf="shouldShowError('company_phone')" class="error-message">
                                     Telefon je obavezno polje.
@@ -135,14 +116,10 @@
                                 <div class="form-group">
                                     <label for="companyName">Ime Kompanije <span class="required">*</span></label>
                                     <input 
+                                        class="form-control"
                                         type="text" 
                                         id="company_name" 
-                                        name="company_name"
-                                        #company_name="ngModel"
-                                        [(ngModel)]="profileForm.value.company_name"
-                                        required
-                                        class="form-control" 
-                                        [class.invalid-field]="shouldShowNgModelError('company_name')">
+                                        formControlName="company_name">
                                 </div>
                                 <!-- <div *ngIf="shouldShowError('company_name')" class="error-message">
                                     Ime kompanije je obavezno polje.
@@ -153,14 +130,11 @@
                                 <div class="form-group">
                                     <label>Vebsajt <span class="required">*</span></label>
                                     <input 
-                                        type="url" 
+                                        class="form-control"
+                                        type="text"
                                         id="company_website" 
-                                        name="company_website"
-                                        #company_website="ngModel"
-                                        [(ngModel)]="profileForm.value.company_website"
-                                        required
-                                        class="form-control" 
-                                        [class.invalid-field]="shouldShowNgModelError('company_website')">
+                                        formControlName="company_website"
+                                        >
                                 </div>
                                 <!-- <div *ngIf="shouldShowError('company_website')" class="error-message">
                                     Vebsajt je obavezno polje
@@ -171,14 +145,11 @@
                                 <div class="form-group">
                                     <label>Adresa kompanije <span class="required">*</span></label>
                                     <input 
+                                        class="form-control"
                                         type="text" 
                                         id="company_address" 
-                                        name="company_address"
-                                        #company_address="ngModel"
-                                        [(ngModel)]="profileForm.value.company_address"
-                                        required
-                                        class="form-control" 
-                                        [class.invalid-field]="shouldShowNgModelError('company_address')">
+                                        formControlName="company_address"
+                                        >
                                 </div>
                                 <!-- <div *ngIf="shouldShowError('company_address')" class="error-message">
                                     Adresa kompanije je obavezno polje.
@@ -188,15 +159,12 @@
                             <div class="col-lg-6 col-md-6">
                                 <div class="form-group">
                                     <label> Grad / Opština <span class="required">*</span></label>
-                                    <input 
+                                    <input
+                                        class="form-control" 
                                         type="text" 
                                         id="company_city" 
-                                        name="company_city"
-                                        #company_city="ngModel"
-                                        [(ngModel)]="profileForm.value.company_city"
-                                        required
-                                        class="form-control" 
-                                        [class.invalid-field]="shouldShowNgModelError('company_city')">
+                                        formControlName="company_city"
+                                        >
                                 </div>
                                 <!-- <div *ngIf="shouldShowError('company_city')" class="error-message">
                                     Grad je obavezno polje.
@@ -207,14 +175,11 @@
                                 <div class="form-group">
                                     <label>PIB <span class="required">*</span></label>
                                     <input 
+                                        class="form-control"
                                         type="number" 
                                         id="company_pib" 
-                                        name="company_pib"
-                                        #company_pib="ngModel"
-                                        [(ngModel)]="profileForm.value.company_pib"
-                                        required
-                                        class="form-control" 
-                                        [class.invalid-field]="shouldShowNgModelError('company_pib')">
+                                        formControlName="company_pib"
+                                        >
                                 </div>
                                 <!-- <div *ngIf="shouldShowError('company_pib')" class="error-message">
                                     Pib je obavezno polje.
@@ -225,14 +190,11 @@
                                 <div class="form-group">
                                     <label>E-mail adresa <span class="required">*</span></label>
                                     <input 
+                                        class="form-control"
                                         type="email" 
                                         id="company_email" 
-                                        name="company_email"
-                                        #company_email="ngModel"
-                                        [(ngModel)]="profileForm.value.company_email"
-                                        required
-                                        class="form-control" 
-                                        [class.invalid-field]="shouldShowNgModelError('company_email')">
+                                        formControlName="company_email"
+                                        >
                                 </div>
                                 <!-- <div *ngIf="shouldShowError('company_email')" class="error-message">
                                     Email je obavezno polje.
@@ -244,14 +206,11 @@
                                     <label>O Kompaniji <span class="required">*</span></label>
                                     <textarea 
                                         id="notes" 
-                                        name="company_about"
-                                        #company_about="ngModel"
-                                        [(ngModel)]="profileForm.value.company_about"
+                                        formControlName="company_about"
                                         required
                                         cols="30" rows="5" 
                                         placeholder="O Kompaniji" 
-                                        class="form-message" 
-                                        [class.invalid-field]="shouldShowNgModelError('company_about')">
+                                        class="form-message" >
                                     </textarea>
                                 </div>
                                 <!-- <div *ngIf="shouldShowError('company_about')" class="error-message">
@@ -264,14 +223,11 @@
                                     <label>Ponuda Kompanije <span class="required">*</span></label>
                                     <textarea 
                                         id="notes" 
-                                        name="company_offers"
-                                        #company_offers="ngModel"
-                                        [(ngModel)]="profileForm.value.company_offers"
+                                        formControlName="company_offers"
                                         required
                                         cols="30" rows="5" 
                                         placeholder="O Kompaniji" 
-                                        class="form-message" 
-                                        [class.invalid-field]="shouldShowNgModelError('company_offers')">
+                                        class="form-message" >
                                     </textarea>
                                 </div>
                                 <!-- <div *ngIf="shouldShowError('company_offers')" class="error-message">
@@ -284,58 +240,90 @@
                                     <label>Potraznja Kompanije</label>
                                     <textarea 
                                         id="notes" 
-                                        name="company_buy"
-                                        #company_buy="ngModel"
-                                        [(ngModel)]="profileForm.value.company_buy"
+                                        formControlName="company_buying"
                                         required
                                         cols="30" rows="5" 
                                         placeholder="O Kompaniji" 
-                                        class="form-message" 
-                                        [ngClass]="{'is-invalid': shouldShowNgModelError('company_buy')}">
+                                        class="form-message" >
                                     </textarea>
                                 </div>
                             </div>
 
-                            <div class="form-group" [ngClass]="{'is-invalid': shouldShowFileError('company_logo_img')}">
+                            <!-- <div class="form-group" >
                                 <label>Logo Kompanije <span class="required">*</span></label>
                                 <input 
-                                type="file" 
-                                (change)="onFileChange($event, 'company_logo_img')" 
+                                type="file" (change)="onSelectFile('logo', $event)" 
                                 class="form-control" accept="image/*" >
                                 <hr>
-                                <p class="text-xs text-gray-500 mt-1" *ngIf="companyLogoFile">Selected: {{ companyLogoFile.name }} ({{ (companyLogoFile.size / 1024 / 1024) | number:'1.2-2' }} MB)</p>
+                                <p class="text-xs text-gray-500 mt-1" *ngIf="logoFile">Selected: {{ logoFile.name }} ({{ (logoFile.size / 1024 / 1024) | number:'1.2-2' }} MB)</p>
                             </div>
 
-                            <div class="form-group" [ngClass]="{'is-invalid': shouldShowFileError('company_cover_img')}">
+                            <div class="form-group">
                                 <label>Slika profila kompanije <span class="required">*</span></label>
-                                <input type="file" 
-                                (change)="onFileChange($event, 'company_cover_img')" 
+                                <input
+                                type="file" 
+                                (change)="onSelectFile('cover', $event)"
                                 class="form-control"
                                 accept="image/*">
                                 <hr>
-                                <p class="text-xs text-gray-500 mt-1" *ngIf="companyCoverFile">Selected: {{ companyCoverFile.name }} ({{ (companyCoverFile.size / 1024 / 1024) | number:'1.2-2' }} MB)</p>
+                                <p class="text-xs text-gray-500 mt-1" *ngIf="coverFile">Selected: {{ coverFile.name }} ({{ (coverFile.size / 1024 / 1024) | number:'1.2-2' }} MB)</p>
+                            </div> -->
+
+                            <!-- Logo upload -->
+                            <div class="form-group">
+                            <label>Logo Kompanije <span class="required">*</span></label>
+                            
+                            <button type="button" class="default-btn  user-all-btn" (click)="logoInput.click()">
+                                <i class="fas fa-upload"></i> Izaberi Logo
+                            </button>
+                            
+                            <input
+                                type="file"
+                                #logoInput
+                                style="display: none"
+                                accept="image/*"
+                                (change)="onSelectFile('logo', $event)" />
+
+                            <p class="text-xs text-gray-500 mt-1" *ngIf="logoFile">
+                                Izabrano: {{ logoFile.name }} ({{ (logoFile.size / 1024 / 1024) | number:'1.2-2' }} MB)
+                            </p>
+                            </div>
+
+                            <!-- Cover upload -->
+                            <div class="form-group">
+                            <label>Slika profila kompanije <span class="required">*</span></label>
+                            
+                            <button type="button" class="default-btn  user-all-btn" (click)="coverInput.click()">
+                                <i class="fas fa-upload"></i> Izaberi Profilnu Sliku
+                            </button>
+                            
+                            <input
+                                type="file"
+                                #coverInput
+                                style="display: none"
+                                accept="image/*"
+                                (change)="onSelectFile('cover', $event)" />
+
+                            <p class="text-xs text-gray-500 mt-1" *ngIf="coverFile">
+                                Izabrano: {{ coverFile.name }} ({{ (coverFile.size / 1024 / 1024) | number:'1.2-2' }} MB)
+                            </p>
                             </div>
 
                             <div class="col-lg-12 col-md-12">
                                 <div class="form-group">
-                                    <label for="profile">Tip Profila <span class="required">*</span></label>
+                                    <label for="profile">Tip Profila <span class="required ">*</span></label>
                                     <div class="select-box">
                                         <select id="company_profile"
-                                            name="company_profile"
-                                            [(ngModel)]="selectedProfile"
-                                            required
-                                            #company_profile_select="ngModel"
-                                            [class.invalid-field]="shouldShowNgModelError('company_profile_select')">
+                                            formControlName="company_profile_type"
+                                            class="form-control">
                                             <option value="">-- Izaberite državu --</option>
                                             <option *ngFor="let profile of profiles" [value]="profile.name">{{ profile.name }}</option>
                                         </select>
                                     </div>
-                                    <!-- <div *ngIf="shouldShowError('company_profile_type')" class="error-message">
-                                        Tip profila je obavezno polje.
-                                      </div> -->
                                 </div>
                             </div>
                         </div>
+
                     </div>
                 </div>
 
@@ -353,7 +341,7 @@
                                 <tbody>
                                     <tr>
                                         <td class="product-name">
-                                            <a routerLink="/profile-type"></a>
+                                            <a routerLink="/pricing" target="_blank">{{profileForm.value.company_profile_type}}</a>
                                         </td>
                                         <td class="product-total">
                                             <span class="subtotal-amount">€55.00</span>
@@ -375,11 +363,15 @@
                                     <label for="paypal">PayPal</label>
                                 </p>
                             </div>
-                            <button type="submit" class="default-btn  user-all-btn">Nastavi sa Kupovinom</button>
+                            <button type="submit" [disabled]="loading || profileForm.invalid" class="default-btn  user-all-btn">
+                                {{ loading ? 'Slanje…' : 'Sačuvaj profil' }}
+                            </button>
                         </div>
                     </div>
                 </div>
             </div>
+                <p class="success" *ngIf="successMsg">{{ successMsg }}</p>
+                <p class="error" *ngIf="errorMsg">{{ errorMsg }}</p>
         </form>
     </div>
 </section>

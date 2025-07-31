@@ -32,7 +32,7 @@
                 "node_modules/owl.carousel/dist/assets/owl.theme.default.min.css",
                 "node_modules/animate.css/animate.min.css",
                 "node_modules/boxicons/css/boxicons.min.css",
-                "node_modules/jquery-nice-select/scss/nice-select.scss",
+                
                 "src/assets/css/flaticon.css",
                 "node_modules/magnific-popup/dist/magnific-popup.css",
                 "src/assets/css/meanmenu.css",
@@ -46,7 +46,7 @@
                 "node_modules/owl.carousel/dist/owl.carousel.min.js",
                 "src/assets/js/meanmenu.js",
                 "node_modules/magnific-popup/dist/jquery.magnific-popup.min.js",
-                "node_modules/jquery-nice-select/js/jquery.nice-select.min.js",
+                
                 "node_modules/wowjs/dist/wow.js",
                 "src/assets/js/custom.js"
             ],

@@ -1,3 +1,5 @@
+<app-navbar-style-two></app-navbar-style-two>
+
 <div class="user-area">
     <div class="container-fluid m-0">
         <div class="row align-items-center">
@@ -72,13 +74,16 @@
                                                 </div>
                                                 <div class="col-lg-6 col-sm-6 form-condition">
                                                     <div class="agree-label">
-                                                        <input type="checkbox" id="chb1">
+                                                        <input type="checkbox" id="chb1" [(ngModel)]="rememberMe" name="rememberMe">
                                                         <label for="chb1">Remember Me</label>
                                                     </div>
                                                 </div>
                                                 <div class="col-lg-6 col-sm-6">
-                                                    <a class="forget" routerLink="/">Forgot my password?</a>
+                                                    <a class="forget" routerLink="/forgot-password">Forgot my password?</a>
                                                 </div>
+                                            </div>
+                                            <div *ngIf="errorMessage" class="error-message" id="error-message">
+                                                {{ errorMessage }}
                                             </div>
                                         </form>
                                         <div class="social-option">
@@ -142,18 +147,7 @@
                                                         >
                                                     </div>
                                                 </div>
-                                                <div class="col-12">
-                                                    <div class="form-group">
-                                                        <i class='bx bx-lock-alt'></i>
-                                                        <input 
-                                                            class="form-control" 
-                                                            type="number" 
-                                                            name="pib" 
-                                                            data-error="Unesite PIB" 
-                                                            placeholder="PIB"
-                                                            [(ngModel)]="pib">
-                                                    </div>
-                                                </div>
+                                                
                                                 <!-- <div class="col-lg-12 col-md-12 text-center" *ngIf="errorMessage">
                                                     {{errorMessage}}
                                                 </div> -->
@@ -171,6 +165,9 @@
                                                 <div class="col-12">
                                                     <p class="account-desc">Posedujete nalog? <a routerLink="/">Prijava</a></p>
                                                 </div>
+                                            </div>
+                                             <div *ngIf="errorMessage" class="error-message" id="error-message">
+                                                {{ errorMessage }}
                                             </div>
                                         </form>
                                         <div class="social-option">

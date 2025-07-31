@@ -45,7 +45,7 @@ describe('JwtInterceptor', () => {
   });
 
   it('should add an Authorization header if a token exists and the URL matches', () => {
-    const testUrl = 'https://company.companyprofile.online/wp-json/wp/v2/posts';
+    const testUrl = 'https://cp.markodjokic.com/wp-json/wp/v2/posts';
     const mockResponse = { data: 'test' };
 
     // 1. Make an HTTP request using the HttpClient (which will go through the interceptor)
@@ -68,7 +68,7 @@ describe('JwtInterceptor', () => {
     // Make sure getToken returns null or undefined
     (authService.getToken as jasmine.Spy).and.returnValue(null);
 
-    const testUrl = 'https://company.companyprofile.online/wp-json/wp/v2/posts';
+    const testUrl = 'https://cp.markodjokic.com/wp-json/wp/v2/posts';
     const mockResponse = { data: 'test' };
 
     httpClient.get(testUrl).subscribe(response => {

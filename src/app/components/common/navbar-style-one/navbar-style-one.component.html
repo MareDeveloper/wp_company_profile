@@ -10,7 +10,8 @@
 
                 <div class="collapse navbar-collapse mean-menu" id="navbarSupportedContent">
                     <ul class="navbar-nav m-auto">
-                        <li class="nav-item">
+                        <li class="nav-item"><a routerLink="/" class="nav-link">Početna</a></li>
+                        <!-- <li class="nav-item">
                             <a href="javascript:void(0)" class="nav-link">Home <i class='bx bx-plus'></i></a>
 
                             <ul class="dropdown-menu">
@@ -20,22 +21,16 @@
 
                                 <li class="nav-item"><a routerLink="/home-three" class="nav-link" routerLinkActive="active"[routerLinkActiveOptions]="{exact: true}">Home Three</a></li>
                             </ul>
-                        </li>
+                        </li> -->
 
-                        <li class="nav-item"><a routerLink="/about" class="nav-link" routerLinkActive="active"[routerLinkActiveOptions]="{exact: true}">About</a></li>
+                        <li class="nav-item"><a routerLink="/about" class="nav-link" routerLinkActive="active"[routerLinkActiveOptions]="{exact: true}">O Nama</a></li>
 
-                        <li class="nav-item"><a routerLink="/create-profile" class="nav-link" routerLinkActive="active"[routerLinkActiveOptions]="{exact: true}">Create Profile</a></li>
+                        <!-- <li class="nav-item"><a  class="nav-link" routerLinkActive="active"[routerLinkActiveOptions]="{exact: true}">Create Profile</a></li> -->
 
-                        <li class="nav-item">
-                            <a href="javascript:void(0)" class="nav-link">Pages <i class='bx bx-plus'></i></a>
-
-                            <ul class="dropdown-menu">
-                                <li class="nav-item"><a routerLink="/team" class="nav-link" routerLinkActive="active"[routerLinkActiveOptions]="{exact: true}">Team</a></li>
-
-                                <li class="nav-item"><a routerLink="/pricing" class="nav-link" routerLinkActive="active"[routerLinkActiveOptions]="{exact: true}">Pricing</a></li>
-
-                                <li class="nav-item"><a routerLink="/category" class="nav-link" routerLinkActive="active"[routerLinkActiveOptions]="{exact: true}">Category</a></li>
-
+                        <!-- <li class="nav-item"><a href="javascript:void(0)" class="nav-link">Pages <i class='bx bx-plus'></i></a></li> -->
+                        <li class="nav-item"><a routerLink="/pricing" class="nav-link" routerLinkActive="active"[routerLinkActiveOptions]="{exact: true}">Ponuda</a></li>
+                        <li class="nav-item"><a routerLink="/category" class="nav-link" routerLinkActive="active"[routerLinkActiveOptions]="{exact: true}">Kategorije</a></li>
+                            <!-- <ul class="dropdown-menu">
                                 <li class="nav-item">
                                     <a href="javascript:void(0)" class="nav-link">Shop <i class='bx bx-plus'></i></a>
 
@@ -63,10 +58,10 @@
                                 <li class="nav-item"><a routerLink="/privacy-policy" class="nav-link" routerLinkActive="active"[routerLinkActiveOptions]="{exact: true}">Privacy Policy</a></li>
 
                                 <li class="nav-item"><a routerLink="/coming-soon" class="nav-link" routerLinkActive="active"[routerLinkActiveOptions]="{exact: true}">Coming Soon</a></li>
-                            </ul>
-                        </li>
+                            </ul> -->
+                        <!-- </li> -->
 
-                        <li class="nav-item">
+                        <!-- <li class="nav-item">
                             <a href="javascript:void(0)" class="nav-link">Listing <i class='bx bx-plus'></i></a>
 
                             <ul class="dropdown-menu">
@@ -74,9 +69,9 @@
 
                                 <li class="nav-item"><a routerLink="/listing-details" class="nav-link" routerLinkActive="active"[routerLinkActiveOptions]="{exact: true}">Listing Details</a></li>
                             </ul>
-                        </li>
+                        </li> -->
 
-                        <li class="nav-item">
+                        <!-- <li class="nav-item">
                             <a href="javascript:void(0)" class="nav-link">Blog <i class='bx bx-plus'></i></a>
 
                             <ul class="dropdown-menu">
@@ -84,24 +79,24 @@
 
                                 <li class="nav-item"><a routerLink="/blog-details" class="nav-link" routerLinkActive="active"[routerLinkActiveOptions]="{exact: true}">Blog Details</a></li>
                             </ul>
-                        </li>
+                        </li> -->
 
                         <li class="nav-item"><a routerLink="/contact" class="nav-link">Contact</a></li>
                     </ul>
 
                     <div class="side-nav d-in-line align-items-center">
-                        <div class="side-item">
+                        <!-- <div class="side-item">
                             <div class="cart-btn">
                                 <a routerLink="/cart">
                                     <i class="flaticon-shopping-bags"></i>
                                     <span>0</span>
                                 </a>
                             </div>
-                        </div>
+                        </div> -->
 
                         <div class="side-item">
                             <div class="nav-add-btn">
-                                <a routerLink="/" class="default-btn border-radius">Add Listing <i class='bx bx-plus'></i></a>
+                                <a (click)="onCreateProfileClick()" routerLink="/create-profile" class="default-btn border-radius">Profil <i class='bx bx-plus'></i></a>
                             </div>
                         </div>
 
@@ -113,7 +108,13 @@
 
                         <div class="side-item">
                             <div class="user-btn">
-                                <a routerLink="/"><i class="flaticon-contact"></i></a>
+                                <a *ngIf="isLoggedIn$ | async" (click)="logout()"><i class="fas fa-sign-out-alt"></i></a>
+                            </div>
+                        </div>
+
+                        <div class="side-item">
+                            <div class="user-btn">
+                                <a *ngIf="!(isLoggedIn$ | async)" routerLink="/login-register" routerLinkActive="active"[routerLinkActiveOptions]="{exact: true}"><i class="fas fa-user-plus"></i></a>
                             </div>
                         </div>
                     </div>

@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { Router, NavigationStart, NavigationCancel, NavigationEnd } from '@angular/router';
 import { Location, LocationStrategy, PathLocationStrategy } from '@angular/common';
 import { filter } from 'rxjs/operators';
+import { AuthService } from './auth.service';
 declare let $: any;
 
 @Component({
@@ -19,11 +20,19 @@ export class AppComponent implements OnInit {
     location: any;
     routerSubscription: any;
 
-    constructor(private router: Router) {
+    constructor(private router: Router, private authService: AuthService) {
     }
 
     ngOnInit(){
         this.recallJsFuntions();
+
+        setInterval(() => {
+            const token = localStorage.getItem('token') || sessionStorage.getItem('token');
+            if (token && this.authService.isTokenExpired(token)) {
+            this.authService.logout();
+            this.router.navigate(['/login-register']);
+            }
+        }, 60000); // proverava svake 1 min
     }
 
     recallJsFuntions() {
