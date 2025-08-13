@@ -127,7 +127,7 @@
                                                             class="form-control" 
                                                             required 
                                                             data-error="Unesite email adresu" 
-                                                            placeholder="email"
+                                                            placeholder="Email"
                                                             [(ngModel)]="email"
                                                         >
                                                     </div>
@@ -147,13 +147,6 @@
                                                         >
                                                     </div>
                                                 </div>
-                                                
-                                                <!-- <div class="col-lg-12 col-md-12 text-center" *ngIf="errorMessage">
-                                                    {{errorMessage}}
-                                                </div> -->
-                                                <!-- <div class="col-lg-12 col-md-12 text-center" *ngIf="successMessage">
-                                                    {{successMessage}}
-                                                </div> -->
                                                 <div class="col-lg-12 col-md-12 text-center">
                                                     <button type="submit" [disabled]="loading" class="default-btn  user-all-btn" *ngIf="!loading">
                                                         Napravi nalog
@@ -161,6 +154,16 @@
                                                     <button type="submit" [disabled]="loading" class="default-btn  user-all-btn" *ngIf="loading">
                                                         Kreiranje naloga...
                                                     </button>
+                                                </div>
+                                                <div class="col-lg-12 isIndividual">
+                                                    <label class="d-flex align-items-center gap-2">
+                                                        <input 
+                                                        type="checkbox" 
+                                                        name="isIndividual" 
+                                                        [(ngModel)]="isIndividual"
+                                                        >
+                                                        Registrujem se kao fizičko lice
+                                                    </label>
                                                 </div>
                                                 <div class="col-12">
                                                     <p class="account-desc">Posedujete nalog? <a routerLink="/">Prijava</a></p>

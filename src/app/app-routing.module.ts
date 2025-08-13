@@ -26,13 +26,15 @@ import { ContactComponent } from './components/pages/contact/contact.component';
 import { CreateProfileComponent } from './components/pages/create-profile/create-profile.component';
 import { ForgotPasswordComponent } from './components/pages/forgot-password/forgot-password.component';
 import { ResetPasswordComponent } from './components/pages/reset-password/reset-password.component';
+import { ProfileCompleteComponent } from './components/pages/profile-complete/profile-complete.component';
+import { createProfileGuard } from './auth.guard';
 
 const routes: Routes = [
     {path: '', component: HomeOneComponent},
     {path: 'home-two', component: HomeTwoComponent},
     {path: 'home-three', component: HomeThreeComponent},
     {path: 'about', component: AboutComponent},
-    {path: 'create-profile', component: CreateProfileComponent},
+    {path: 'create-profile', component: CreateProfileComponent, canActivate: [createProfileGuard]},
     {path: 'team', component: TeamComponent},
     {path: 'pricing', component: PricingComponent},
     {path: 'category', component: CategoryComponent},
@@ -54,6 +56,7 @@ const routes: Routes = [
     {path: 'contact', component: ContactComponent},
     {path: 'forgot-password', component: ForgotPasswordComponent},
     {path: 'reset-password', component: ResetPasswordComponent},
+    {path: 'profile-complete', component: ProfileCompleteComponent},
     // Here add new pages component
 
     {path: '**', component: ErrorComponent} // This line will remain down from the whole pages component list

@@ -17,6 +17,7 @@ export class LoginRegisterComponent implements OnInit {
   successMessage: string | null = null;
   errorMessage: string
   loading = false
+  isIndividual = false
 
   constructor(private authService: AuthService, private router: Router, private toaser: ToastrService) { }
 
@@ -32,8 +33,6 @@ export class LoginRegisterComponent implements OnInit {
       this.loading = false
       return;
     }
-
-
 
     this.authService.login(this.email, this.password, this.rememberMe).subscribe({
       next: (response) => {
@@ -61,29 +60,35 @@ export class LoginRegisterComponent implements OnInit {
   }
 
   onRegister(): void {
-    this.successMessage = null
-    this.loading = true
+  this.successMessage = null;
+  this.loading = true;
 
-    if(!this.username || !this.email || !this.password) {
-      this.errorMessage = 'Sva polja su obavezna.'
-      this.loading = false
-      return;
-    }
-
-    this.authService.register(this.username, this.email, this.password).subscribe({
-      next: (response) => {
-        console.log('Registration successful ', response)
-        this.toaser.success('Uspesna registracija! Sada se mozete prijaviti.', 'Registracija')
-        this.loading = true
-        this.router.navigate(['/'])
-      },
-      error: (error) => {
-        console.error('Registracija neuspesna: ', error)
-        this.errorMessage ='Neocekivana greska prilikom registracije.'
-        this.loading = false
-      }
-    })
+  if (!this.username || !this.email || !this.password) {
+    this.errorMessage = 'Sva polja su obavezna.';
+    this.loading = false;
+    return;
   }
+
+  // Odredi tip profila na osnovu checkbox-a
+  const isPhysical = this.isIndividual;
+
+  this.authService.register(this.username, this.email, this.password, isPhysical).subscribe({
+    next: (response) => {
+      console.log('Registration successful', response);
+      this.toaser.success('Uspešna registracija! Sada se možete prijaviti.', 'Registracija');
+      this.loading = false;
+      this.router.navigate(['/']);
+    },
+    error: (error) => {
+      if (error.error && error.error.code === 'user_exists') {
+        this.errorMessage = 'Korisnik sa upisanom email adresom već postoji!';
+      } else {
+        this.errorMessage = 'Neočekivana greška prilikom registracije.';
+      }
+      this.loading = false;
+    }
+  });
+}
 
   monitorUserActivity() {
   const timeout = 30 * 60 * 1000; // 30 minuta

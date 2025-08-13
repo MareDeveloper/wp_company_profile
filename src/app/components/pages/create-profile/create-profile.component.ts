@@ -58,7 +58,8 @@ export class CreateProfileComponent implements OnInit {
   profiles = [
     { id: 1, name: 'Jednostavan' },
     { id: 2, name: 'Standard' },
-    { id: 3, name: 'Premium' }
+    { id: 3, name: 'Premium' },
+    { id: 3, name: 'Fizicko lice' },
   ];
 
   logoFile: File | null = null;
@@ -68,9 +69,13 @@ export class CreateProfileComponent implements OnInit {
   successMsg = '';
   errorMsg = '';
 
+  profileData: any
+  selectedProfile: any
+
   constructor(
     private fb: FormBuilder,
-    private profile: ProfileService
+    private profile: ProfileService,
+    private toaser: ToastrService
   ) {}
 
   ngOnInit(): void {
@@ -93,6 +98,10 @@ export class CreateProfileComponent implements OnInit {
       company_cover_img: [null, Validators.required],
       company_buying: ['']
     });
+
+    // Get profile type
+    this.profileData = this.profileForm.value
+    this.selectedProfile = this.profileData.company_profile_type
 
     this.profileForm.statusChanges.subscribe(() => {
       if (this.profileForm.invalid) {
@@ -125,23 +134,69 @@ export class CreateProfileComponent implements OnInit {
     ctrl?.markAsDirty();
   }
 
+  // async onSubmit() {
+  //   if(this.profileForm.invalid || !this.logoFile || !this.coverFile) {
+  //     return;
+  //   }
+
+  //   this.loading = true
+  //   this.errorMsg = ''
+  //   this.successMsg = 'Uspesno kreiranje profila'
+
+  //   try {
+  //     const uploads: { [k: string]: any } = {};
+  //   for (const [key, file] of [
+  //     ['logo', this.logoFile],
+  //     ['cover', this.coverFile],
+  //   ] as const) {
+  //     if (file) {
+  //       const res  = await firstValueFrom(this.profile.uploadMedia(file));
+  //       uploads[key] = res.id;
+  //     }
+  //   }
+
+  //   const dto = {
+  //     ...this.profileForm.value,
+  //     company_logo_id: uploads.logo,
+  //     company_cover_id: uploads.cover,
+  //   };
+
+  //   await firstValueFrom(this.profile.createProfileBasic(dto));
+  //   console.log('Profile data: ',  dto)
+
+  //   this.successMsg = `Pdaci profila su uspesno sacuvani, prosledjujemo Vas na formu za uplatu profila ${this.selectedProfile}`;
+  //   this.toaser.success(this.successMsg)
+  //   console.log(this.successMsg)
+
+  //   this.profileForm.reset();
+  //   this.logoFile = this.coverFile = null;
+
+  //   } catch (err: any) {
+  //     console.error(err);
+  //     this.errorMsg = 'Greška pri slanju: ' + (err.error?.message ?? err.statusText);
+  //     console.error(this.errorMsg)
+
+  //   } finally {
+  //     this.loading = false;
+  //   }
+  // }
+
+
   async onSubmit() {
-    if(this.profileForm.invalid || !this.logoFile || !this.coverFile) {
-      return;
-    }
+  if (this.profileForm.invalid || !this.logoFile || !this.coverFile) return;
 
-    this.loading = true
-    this.errorMsg = ''
-    this.successMsg = 'Uspesno kreiranje profila'
+  this.loading = true;
+  this.errorMsg = '';
+  this.successMsg = 'Prosleđivanje na plaćanje...';
 
-    try {
-      const uploads: { [k: string]: any } = {};
+  try {
+    const uploads: { [k: string]: any } = {};
     for (const [key, file] of [
       ['logo', this.logoFile],
       ['cover', this.coverFile],
     ] as const) {
       if (file) {
-        const res  = await firstValueFrom(this.profile.uploadMedia(file));
+        const res = await firstValueFrom(this.profile.uploadMedia(file));
         uploads[key] = res.id;
       }
     }
@@ -152,18 +207,26 @@ export class CreateProfileComponent implements OnInit {
       company_cover_id: uploads.cover,
     };
 
-    await firstValueFrom(this.profile.createProfileBasic(dto));
-    console.log('Profile data: ',  dto)
-    this.successMsg = 'Profil je uspešno sačuvan!';
-    console.log(this.successMsg)
-    this.profileForm.reset();
-    this.logoFile = this.coverFile = null;
-    } catch (err: any) {
-      console.error(err);
-      this.errorMsg = 'Greška pri slanju: ' + (err.error?.message ?? err.statusText);
-      console.error(this.errorMsg)
-    } finally {
-      this.loading = false;
-    }
+    // 🧠 1. Čuvamo sve podatke u sessionStorage
+    sessionStorage.setItem('pending_profile', JSON.stringify(dto));
+
+    // 🧠 2. Na osnovu profila šaljemo korisnika na odgovarajući PMS checkout URL
+    const levelMap: any = {
+      'Jednostavan': 'basic',
+      'Standard': 'standard',
+      'Premium': 'premium'
+    };
+
+    const level = levelMap[dto.company_profile_type];
+    if (!level) throw new Error('Nepoznat tip profila');
+
+    window.location.href = `https://cp.markodjokic.com/checkout/?level=${level}`;
+
+  } catch (err: any) {
+    console.error(err);
+    this.errorMsg = 'Greška pri pripremi podataka: ' + (err.error?.message ?? err.statusText);
+  } finally {
+    this.loading = false;
   }
+}
 }
