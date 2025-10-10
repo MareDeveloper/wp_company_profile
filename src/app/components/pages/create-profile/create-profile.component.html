@@ -191,9 +191,11 @@
                                     <label>Broj računa <span class="required">*</span></label>
                                     <input 
                                         class="form-control"
-                                        type="number" 
-                                        id="bank_account_number" 
+                                        type="text"
+                                        id="bank_account_number"
                                         formControlName="bank_account_number"
+                                        pattern="^\d{5,30}$"
+                                        title="Unesite ispravan broj računa (samo cifre, 5-30 karaktera)."
                                         >
                                 </div>
                                 <!-- <div *ngIf="shouldShowError('company_pib')" class="error-message">
