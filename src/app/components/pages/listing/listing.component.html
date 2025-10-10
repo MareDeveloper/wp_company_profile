@@ -185,7 +185,7 @@
                                                 <li><a [routerLink]="['/listing']">{{ companies[i].rating }}</a></li>
                                                 <li>
                                                     <ng-container *ngFor="let star of [1,2,3,4,5]; let j = index">
-                                                        <i class="bx bxs-star" [ngClass]="{'icon-color': j < companies[i].rating}"></i>
+                                                        <i class="bx bxs-star" [ngClass]="{'icon-color': star <= companies[i].rating}"></i>
                                                     </ng-container>
                                                 </li>
                                             </ul>
