@@ -1,0 +1,168 @@
+// const beid = beidData[index].beid;
+        // const beidHashed = beidData[index].beidHashed;
+        // const timestamp = Date.now();
+
+        // cy.request({
+        //   method: 'GET',
+        //   url: `https://pretraga.apr.gov.rs/Preduzetnici?beid=${beid}&beidHashed=${beidHashed}&_=${timestamp}`,
+        //   headers: {
+        //     'accept': '*/*',
+        //     'referer': 'https://pretraga.apr.gov.rs/detail',
+        //     'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36'
+        //   }
+        // }).then((response) => {
+        //   resultsArray.push(response.body);
+        // });
+
+        // cy.request({
+        //   method: 'GET',
+        //   url: `https://pretraga.apr.gov.rs/PoslovniPodaci?beid=${beid}&beidHashed=${beidHashed}&_=${timestamp}`,
+        //   headers: {
+        //     'accept': '*/*',
+        //     'referer': 'https://pretraga.apr.gov.rs/detail',
+        //     'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36'
+        //   }
+        // }).then((response) => {
+        //   expect(response.status).to.eq(200);
+        //   cy.log("Poslovni Podaci Data: ", response.body);
+        //   resultsArray.push(response.body);
+        // });
+
+        // cy.request({
+        //   method: 'GET',
+        //   url: `https://pretraga.apr.gov.rs/LicniPodaciPreduzetnika?beid=${beid}&beidHashed=${beidHashed}&_=${timestamp}`,
+        //   headers: {
+        //     'accept': '*/*',
+        //     'referer': 'https://pretraga.apr.gov.rs/detail',
+        //     'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36'
+        //   }
+        // }).then((response) => {
+        //   expect(response.status).to.eq(200);
+        //   cy.log("Licni Podaci Preduzetnika Data: ", response.body);
+        //   resultsArray.push(response.body);
+        // });
+
+        // cy.request({
+        //   method: 'GET',
+        //   url: `https://pretraga.apr.gov.rs/poslovno_ime?beid=${beid}&beidHashed=${beidHashed}&_=${timestamp}`,
+        //   headers: {
+        //     'accept': '*/*',
+        //     'referer': 'https://pretraga.apr.gov.rs/detail',
+        //     'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36'
+        //   }
+        // }).then((response) => {
+        //   expect(response.status).to.eq(200);
+        //   cy.log("Poslovno Ime Data: ", response.body);
+        //   resultsArray.push(response.body);
+        // });
+
+        // cy.request({
+        //   method: 'GET',
+        //   url: `https://pretraga.apr.gov.rs/PodaciOAdresama?beid=${beid}&beidHashed=${beidHashed}&_=${timestamp}`,
+        //   headers: {
+        //     'accept': '*/*',
+        //     'referer': 'https://pretraga.apr.gov.rs/detail',
+        //     'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36'
+        //   }
+        // }).then((response) => {
+        //   expect(response.status).to.eq(200);
+        //   cy.log("Podaci O Adresama Data: ", response.body);
+        //   resultsArray.push(response.body);
+        // });
+
+        // cy.request({
+        //   method: 'GET',
+        //   url: `https://pretraga.apr.gov.rs/KontaktPodaci?beid=${beid}&beidHashed=${beidHashed}&_=${timestamp}`,
+        //   headers: {
+        //     'accept': '*/*',
+        //     'referer': 'https://pretraga.apr.gov.rs/detail',
+        //     'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36'
+        //   }
+        // }).then((response) => {
+        //   expect(response.status).to.eq(200);
+        //   cy.log("Kontakt Podaci Data: ", response.body);
+        //   resultsArray.push(response.body);
+        // });
+
+
+
+        // Podaci o Adresama
+        // cy.get('#podaci_o_adresama').children().eq(1).children().children().children().children()
+      // .contains('Адреса седишта').parent()
+      // .children().eq(1).children().first().children().children().children().first().then(($addressItems) => {
+      //   if($addressItems.length) {
+      //     cy.wrap($addressItems).children().first().invoke('text').then((childFirst) => {
+      //       if(childFirst.trim() === 'Општина') {
+      //         cy.wrap($addressItems).children().eq(1).invoke('text').then((childSecond) => {
+      //           data.opstina = childSecond.trim();
+      //         })
+      //       }
+      //     })
+      //   }
+      // }).wait(2000);
+
+      // cy.get('#podaci_o_adresama').children().eq(1).children().children().children().children()
+      // .contains('Адреса седишта').parent()
+      // .children().eq(1).children().first().children().children().children().eq(1).then(($addressItems) => {
+      //   if($addressItems.length) {
+      //     cy.wrap($addressItems).children().first().invoke('text').then((childFirst) => {
+      //       if(childFirst.trim() === 'Место') {
+      //         cy.wrap($addressItems).children().eq(1).invoke('text').then((childSecond) => {
+      //           data.mesto = childSecond.trim();
+      //         })
+      //       }
+      //     })
+      //   }
+      // }).wait(2000);
+
+      // cy.get('#podaci_o_adresama').children().eq(1).children().children().children().children()
+      // .contains('Адреса седишта').parent()
+      // .children().eq(1).children().first().children().children().children().eq(2).then(($addressItems) => {
+      //   if($addressItems.length) {
+      //     cy.wrap($addressItems).children().first().invoke('text').then((childFirst) => {
+      //       if(childFirst.trim() === 'Улица') {
+      //         cy.wrap($addressItems).children().eq(1).invoke('text').then((childSecond) => {
+      //           data.ulica = childSecond.trim();
+      //         })
+      //       }
+      //     })
+      //   }
+      // }).wait(2000);
+      
+      // cy.get('#podaci_o_adresama').children().eq(1).children().children().children().children()
+      // .contains('Адреса седишта').parent()
+      // .children().eq(1).children().first().children().children().children().eq(3).then(($addressItems) => {
+      //   if($addressItems.length) {
+      //     cy.wrap($addressItems).children().first().invoke('text').then((childFirst) => {
+      //       if(childFirst.trim() === 'Број и слово') {
+      //         cy.wrap($addressItems).children().eq(1).invoke('text').then((childSecond) => {
+      //           data.broj = childSecond.trim();
+      //         })
+      //       }
+      //     })
+      //   }
+      // }).wait(2000);
+
+      // cy.get('#podaci_o_adresama').children().eq(1).children().children().children().children()
+      // .contains('Адреса седишта').parent()
+      // .children().eq(1).children().first().children().children().children().eq(4).then(($addressItems) => {
+      //   if($addressItems.length) {
+      //     cy.wrap($addressItems).children().first().invoke('text').then((childFirst) => {
+      //       if(childFirst.trim() === 'Број поште') {
+      //         cy.wrap($addressItems).children().eq(1).invoke('text').then((childSecond) => {
+      //           data.broj_poste = childSecond.trim();
+      //         })
+      //       }
+      //     })
+      //   }
+      // }).wait(2000);
+
+        // cy.get('#podaci_o_adresama').children().eq(1).children().children().children().children()
+    // .contains('Адреса за пријем електронске поште').parent()
+    // .children().eq(1).children().first().children().children().children().children().eq(1).children().first().should('be.visible')
+
+    // cy.get('#podaci_o_adresama').children().eq(1).children().children().children().children()
+    // .contains('Адреса за пријем електронске поште').parent()
+    // .children().eq(1).children().first().children().children().children().children().eq(1).children().first().invoke('text').then((text) => {
+    //   data.imejl = text.trim();
+    // }).wait(2000);

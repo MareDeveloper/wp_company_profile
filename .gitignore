@@ -45,3 +45,9 @@ testem.log
 # System Files
 .DS_Store
 Thumbs.db
+
+# scraper
+/cypress-apr/cypress/screenshots
+/cypress-apr/cypress/downloads
+/cypress-apr/report
+/cypress-apr/node_modules

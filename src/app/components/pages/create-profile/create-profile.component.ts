@@ -1,4 +1,4 @@
-import { Component, OnInit, ElementRef, ViewChild } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { FormBuilder, Validators, FormGroup } from '@angular/forms';
 import { firstValueFrom } from 'rxjs';
 import { Router } from '@angular/router';
@@ -11,6 +11,66 @@ import { ProfileService } from 'src/app/profile.service';
   styleUrls: ['./create-profile.component.scss']
 })
 export class CreateProfileComponent implements OnInit {
+  // For sorting days in correct order
+  private dayOrder = [
+    'Ponedeljak',
+    'Utorak',
+    'Sreda',
+    'Četvrtak',
+    'Petak',
+    'Subota',
+    'Nedelja'
+  ];
+  isDayAdded(dayName: string): boolean {
+    return this.workingHours.some(wh => wh.day === dayName);
+  }
+
+  // --- Working days/hours dynamic input ---
+  workingHoursForm = this.fb.group({
+    selectedWorkingDay: [''],
+    workingHourInput: ['']
+  });
+  workingHours: { day: string, hours: string }[] = [];
+
+  onWorkingDaySelect(event: Event) {
+    const value = (event.target as HTMLSelectElement).value;
+    this.workingHoursForm.get('selectedWorkingDay')?.setValue(value);
+    this.workingHoursForm.get('workingHourInput')?.setValue('');
+  }
+
+  addWorkingHour() {
+    const day = this.workingHoursForm.get('selectedWorkingDay')?.value;
+    let hours = this.workingHoursForm.get('workingHourInput')?.value;
+    if (day && hours) {
+      // Format hours to always have spaces around '-'
+      hours = hours.replace(/\s*-\s*/, ' - ');
+      if (!this.workingHours.some(wh => wh.day === day)) {
+        this.workingHours.push({ day, hours });
+        this.sortWorkingHours();
+      }
+      this.workingHoursForm.get('selectedWorkingDay')?.setValue('');
+      this.workingHoursForm.get('workingHourInput')?.setValue('');
+    }
+  }
+  get selectedWorkingDay() {
+    return this.workingHoursForm.get('selectedWorkingDay')?.value;
+  }
+  get workingHourInput() {
+    return this.workingHoursForm.get('workingHourInput')?.value;
+  }
+
+  removeWorkingHour(index: number) {
+    this.workingHours.splice(index, 1);
+    this.sortWorkingHours();
+  }
+
+  private sortWorkingHours() {
+    this.workingHours.sort((a, b) => {
+      const aIndex = this.dayOrder.findIndex(d => a.day.trim().toLowerCase() === d.toLowerCase());
+      const bIndex = this.dayOrder.findIndex(d => b.day.trim().toLowerCase() === d.toLowerCase());
+      return aIndex - bIndex;
+    });
+  }
 
   profileForm!: FormGroup;
 
@@ -62,6 +122,16 @@ export class CreateProfileComponent implements OnInit {
     { id: 3, name: 'Fizicko lice' },
   ];
 
+  workingDaysList = [
+    { id: 1, name: 'Ponedeljak' },
+    { id: 2, name: 'Utorak' },
+    { id: 3, name: 'Sreda' },
+    { id: 4, name: 'Četvrtak' },
+    { id: 5, name: 'Petak' },
+    { id: 6, name: 'Subota' },
+    { id: 7, name: 'Nedelja' }
+  ];
+
   logoFile: File | null = null;
   coverFile: File | null = null;
 
@@ -75,7 +145,8 @@ export class CreateProfileComponent implements OnInit {
   constructor(
     private fb: FormBuilder,
     private profile: ProfileService,
-    private toaser: ToastrService
+    private toaser: ToastrService,
+    private router: Router
   ) {}
 
   ngOnInit(): void {
@@ -96,7 +167,9 @@ export class CreateProfileComponent implements OnInit {
       company_profile_type: ['', Validators.required],
       company_logo_img: [null, Validators.required],
       company_cover_img: [null, Validators.required],
-      company_buying: ['']
+      company_buying: [''],
+      company_working_hours: [''],
+      bank_account_number: ['', Validators.required],
     });
 
     // Get profile type
@@ -134,99 +207,107 @@ export class CreateProfileComponent implements OnInit {
     ctrl?.markAsDirty();
   }
 
-  // async onSubmit() {
-  //   if(this.profileForm.invalid || !this.logoFile || !this.coverFile) {
-  //     return;
-  //   }
-
-  //   this.loading = true
-  //   this.errorMsg = ''
-  //   this.successMsg = 'Uspesno kreiranje profila'
-
-  //   try {
-  //     const uploads: { [k: string]: any } = {};
-  //   for (const [key, file] of [
-  //     ['logo', this.logoFile],
-  //     ['cover', this.coverFile],
-  //   ] as const) {
-  //     if (file) {
-  //       const res  = await firstValueFrom(this.profile.uploadMedia(file));
-  //       uploads[key] = res.id;
-  //     }
-  //   }
-
-  //   const dto = {
-  //     ...this.profileForm.value,
-  //     company_logo_id: uploads.logo,
-  //     company_cover_id: uploads.cover,
-  //   };
-
-  //   await firstValueFrom(this.profile.createProfileBasic(dto));
-  //   console.log('Profile data: ',  dto)
-
-  //   this.successMsg = `Pdaci profila su uspesno sacuvani, prosledjujemo Vas na formu za uplatu profila ${this.selectedProfile}`;
-  //   this.toaser.success(this.successMsg)
-  //   console.log(this.successMsg)
-
-  //   this.profileForm.reset();
-  //   this.logoFile = this.coverFile = null;
-
-  //   } catch (err: any) {
-  //     console.error(err);
-  //     this.errorMsg = 'Greška pri slanju: ' + (err.error?.message ?? err.statusText);
-  //     console.error(this.errorMsg)
-
-  //   } finally {
-  //     this.loading = false;
-  //   }
-  // }
-
-
   async onSubmit() {
   if (this.profileForm.invalid || !this.logoFile || !this.coverFile) return;
+  // Add working hours to form value for backend (as plain text for ACF textarea)
+  const workingHoursText = this.workingHours
+    .map(wh => `${wh.day.trim()} ${wh.hours}`)
+    .join('\n');
+  this.profileForm.get('company_working_hours')?.setValue(workingHoursText);
 
-  this.loading = true;
-  this.errorMsg = '';
-  this.successMsg = 'Prosleđivanje na plaćanje...';
+    this.loading = true;
+    this.errorMsg = '';
+    this.successMsg = '';
 
-  try {
-    const uploads: { [k: string]: any } = {};
-    for (const [key, file] of [
-      ['logo', this.logoFile],
-      ['cover', this.coverFile],
-    ] as const) {
-      if (file) {
-        const res = await firstValueFrom(this.profile.uploadMedia(file));
-        uploads[key] = res.id;
-      }
+    try {
+      // Upload logo and cover in parallel for speed
+      const uploadTasks = [
+        this.logoFile ? firstValueFrom(this.profile.uploadMedia(this.logoFile)) : Promise.resolve(null),
+        this.coverFile ? firstValueFrom(this.profile.uploadMedia(this.coverFile)) : Promise.resolve(null)
+      ];
+      const [logoRes, coverRes] = await Promise.all(uploadTasks);
+      const uploads: { [k: string]: any } = {
+        logo: logoRes ? logoRes.id : null,
+        cover: coverRes ? coverRes.id : null
+      };
+
+      const dto = {
+        ...this.profileForm.value,
+        company_logo_id: uploads.logo,
+        company_cover_id: uploads.cover,
+      };
+
+      const profileTypeMap: any = {
+        'Jednostavan': 'basic_profile',
+        'Standard': 'standard_profile',
+        'Premium': 'premium_profile'
+      };
+      const profile_type = profileTypeMap[dto.company_profile_type];
+
+      const acf_fields = {
+        title: `Company name: ${dto.company_name}`,
+        content: `
+          <p><strong>Profil:</strong> ${dto.company_profile_type}</p>
+          <p><strong>Država:</strong> ${dto.company_country}</p>
+          <p><strong>Ime:</strong> ${dto.company_first_name}</p>
+          <p><strong>Prezime:</strong> ${dto.company_last_name}</p>
+          <p><strong>Telefon:</strong> ${dto.company_phone}</p>
+          <p><strong>Adresa:</strong> ${dto.company_address}</p>
+          <p><strong>Grad:</strong> ${dto.company_city}</p>
+          <p><strong>Email:</strong> ${dto.company_email}</p>
+          <p><strong>PIB:</strong> ${dto.company_pib}</p>
+          <p><strong>O nama:</strong> ${dto.company_about}</p>
+          <p><strong>Nudi:</strong> ${dto.company_offers}</p>
+          <p><strong>Kupuje:</strong> ${dto.company_buying}</p>
+          <p><strong>Vebsajt:</strong> ${dto.company_website}</p>
+          <p><strong>Kategorija:</strong> ${dto.company_category}</p>
+          <p><strong>Radno vreme:</strong> ${dto.company_working_hours}</p>
+          <p><strong>Cover slika:</strong> ${dto.company_cover_id}</p>
+          <p><strong>Logo:</strong> ${dto.company_logo_id}</p>
+        `,
+
+        countrySelected: dto.company_country,
+        company_name: dto.company_name,
+        first_name: dto.company_first_name,
+        last_name: dto.company_last_name,
+        company_phone: dto.company_phone?.toString(),
+        company_address: dto.company_address,
+        company_city: dto.company_city,
+        company_email: dto.company_email,
+        company_pib: dto.company_pib,
+        about_company: dto.company_about,
+        company_offers: dto.company_offers,
+        company_buying: dto.company_buying,
+        company_website2: dto.company_website?.toString(),
+        business_category: dto.company_category,
+        profile_type: dto.company_profile_type,
+        company_logo: dto.company_logo_id,
+        cover_image: dto.company_cover_id,
+        company_working_hours: this.profileForm.get('company_working_hours')?.value,
+        bank_account_number: dto.bank_account_number
+      };
+
+      this.profile.createProfileCustom({
+        profile_type,
+        company_name: dto.company_name,
+        acf_fields
+      }).subscribe({
+        next: (res) => {
+          this.toaser.success('Uspešno kreiran profil. Bićete obavešteni kada bude aktiviran.');
+          this.successMsg = 'Prosleđivanje na stranicu za uplatu...';
+          this.errorMsg = '';
+          localStorage.setItem('pending_profile', JSON.stringify(acf_fields));
+          this.router.navigate(['/checkout']);
+        },
+        error: (err) => {
+          this.errorMsg = 'Greška pri kreiranju profila: ' + (err.error?.message ?? err.statusText);
+        }
+      });
+
+    } catch (err: any) {
+      this.errorMsg = 'Greška pri pripremi podataka: ' + (err.error?.message ?? err.statusText);
+    } finally {
+      this.loading = false;
     }
-
-    const dto = {
-      ...this.profileForm.value,
-      company_logo_id: uploads.logo,
-      company_cover_id: uploads.cover,
-    };
-
-    // 🧠 1. Čuvamo sve podatke u sessionStorage
-    sessionStorage.setItem('pending_profile', JSON.stringify(dto));
-
-    // 🧠 2. Na osnovu profila šaljemo korisnika na odgovarajući PMS checkout URL
-    const levelMap: any = {
-      'Jednostavan': 'basic',
-      'Standard': 'standard',
-      'Premium': 'premium'
-    };
-
-    const level = levelMap[dto.company_profile_type];
-    if (!level) throw new Error('Nepoznat tip profila');
-
-    window.location.href = `https://cp.markodjokic.com/checkout/?level=${level}`;
-
-  } catch (err: any) {
-    console.error(err);
-    this.errorMsg = 'Greška pri pripremi podataka: ' + (err.error?.message ?? err.statusText);
-  } finally {
-    this.loading = false;
   }
-}
 }
