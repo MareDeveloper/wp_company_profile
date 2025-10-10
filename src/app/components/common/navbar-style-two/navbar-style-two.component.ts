@@ -10,6 +10,7 @@ import { Router } from '@angular/router';
 export class NavbarStyleTwoComponent implements OnInit {
 
   constructor(private toaster: ToastrService, private router: Router) { }
+    isTokenExpired: boolean;
 
   ngOnInit(): void {
   }

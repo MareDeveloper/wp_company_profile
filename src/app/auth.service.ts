@@ -44,7 +44,7 @@ export class AuthService {
     this.loggedIn.next(true);
   }
 
-  private removeToken(): void {
+  removeToken(): void {
     localStorage.removeItem('jwt_token');
     localStorage.removeItem('lastActivity');
     sessionStorage.removeItem('jwt_token');

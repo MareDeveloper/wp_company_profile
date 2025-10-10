@@ -9,7 +9,17 @@ export class CheckoutComponent implements OnInit {
 
   constructor() { }
 
-  ngOnInit(): void {
-  }
+  orderItems: any[] = [];
 
+  ngOnInit(): void {
+    const items = localStorage.getItem('pending_profile');
+    if(items) {
+      this.orderItems = items ? JSON.parse(items) : [];
+      console.log(this.orderItems);
+    }
+    else {
+      console.log('No pending profile found in local storage.');
+    }
+    
+  }
 }

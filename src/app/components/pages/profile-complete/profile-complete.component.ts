@@ -28,7 +28,7 @@ export class ProfileCompleteComponent implements OnInit {
     const data = JSON.parse(savedData);
 
     try {
-      await firstValueFrom(this.profile.createProfileBasic(data));
+      // await firstValueFrom(this.profile.createProfileBasic(data));
       this.toastr.success('Profil je uspešno kreiran!');
       sessionStorage.removeItem('pending_profile');
       this.isLoading = false;

@@ -27,10 +27,12 @@ export class AppComponent implements OnInit {
         this.recallJsFuntions();
 
         setInterval(() => {
-            const token = localStorage.getItem('token') || sessionStorage.getItem('token');
+            const token = localStorage.getItem('jwt_token') || sessionStorage.getItem('jwt_token');
             if (token && this.authService.isTokenExpired(token)) {
-            this.authService.logout();
-            this.router.navigate(['/login-register']);
+                this.authService.logout();
+                if (window['toastr']) {
+                  window['toastr'].error('Vaša sesija je istekla. Molimo prijavite se ponovo.', 'Sesija istekla');
+                }
             }
         }, 60000); // proverava svake 1 min
     }

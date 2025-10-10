@@ -186,6 +186,21 @@
                                   </div> -->
                             </div>
 
+                            <div class="col-lg-12 col-md-6">
+                                <div class="form-group">
+                                    <label>Broj računa <span class="required">*</span></label>
+                                    <input 
+                                        class="form-control"
+                                        type="number" 
+                                        id="bank_account_number" 
+                                        formControlName="bank_account_number"
+                                        >
+                                </div>
+                                <!-- <div *ngIf="shouldShowError('company_pib')" class="error-message">
+                                    Pib je obavezno polje.
+                                  </div> -->
+                            </div>
+
                             <div class="col-lg-6 col-md-6">
                                 <div class="form-group">
                                     <label>Kontakt E-mail adresa <span class="required">*</span></label>
@@ -218,6 +233,7 @@
                                   </div> -->
                             </div>
 
+
                             <div class="col-lg-12 col-md-12">
                                 <div class="form-group">
                                     <label>Ponuda Kompanije <span class="required">*</span></label>
@@ -249,29 +265,30 @@
                                 </div>
                             </div>
 
-                            <!-- <div class="form-group" >
-                                <label>Logo Kompanije <span class="required">*</span></label>
-                                <input 
-                                type="file" (change)="onSelectFile('logo', $event)" 
-                                class="form-control" accept="image/*" >
-                                <hr>
-                                <p class="text-xs text-gray-500 mt-1" *ngIf="logoFile">Selected: {{ logoFile.name }} ({{ (logoFile.size / 1024 / 1024) | number:'1.2-2' }} MB)</p>
+                            <div class="col-lg-12 col-md-12">
+                                <div class="form-group">
+                                    <label>Radno vreme</label>
+                                    <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                                        <select [formControl]="workingHoursForm.get('selectedWorkingDay')" (change)="onWorkingDaySelect($event)" style="min-width: 150px;">
+                                            <option value="" disabled selected hidden>-- Izaberite radne dane --</option>
+                                            <option *ngFor="let days of workingDaysList" [value]="days.name" [disabled]="isDayAdded(days.name)">{{ days.name }}</option>
+                                        </select>
+                                        <input *ngIf="selectedWorkingDay" type="text" [formControl]="workingHoursForm.get('workingHourInput')" placeholder="npr. 09:00-17:00" style="width: 120px; margin-left: 8px;" />
+                                        <button *ngIf="selectedWorkingDay && workingHourInput" type="button" (click)="addWorkingHour()" class="default-btn user-all-btn" style="margin-left: 8px;">Dodaj</button>
+                                    </div>
+                                    <ul *ngIf="workingHours.length" style="margin-top: 10px;" >
+                                        <li *ngFor="let wh of workingHours; let i = index">
+                                            <strong>{{ wh.day }}:</strong> {{ wh.hours }}
+                                            <button type="button" (click)="removeWorkingHour(i)" style="margin-left: 8px; color: red;">Ukloni</button>
+                                        </li>
+                                    </ul>
+                                </div>
                             </div>
-
-                            <div class="form-group">
-                                <label>Slika profila kompanije <span class="required">*</span></label>
-                                <input
-                                type="file" 
-                                (change)="onSelectFile('cover', $event)"
-                                class="form-control"
-                                accept="image/*">
-                                <hr>
-                                <p class="text-xs text-gray-500 mt-1" *ngIf="coverFile">Selected: {{ coverFile.name }} ({{ (coverFile.size / 1024 / 1024) | number:'1.2-2' }} MB)</p>
-                            </div> -->
 
                             <!-- Logo upload -->
                             <div class="form-group">
                             <label>Logo Kompanije <span class="required">*</span></label>
+                            <p>Mozete dodati samo .PNG ili .JPG tipove slika</p>
                             
                             <button type="button" class="default-btn  user-all-btn" (click)="logoInput.click()">
                                 <i class="fas fa-upload"></i> Izaberi Logo
@@ -292,6 +309,7 @@
                             <!-- Cover upload -->
                             <div class="form-group">
                             <label>Slika profila kompanije <span class="required">*</span></label>
+                            <p>Mozete dodati samo .PNG ili .JPG tipove slika</p>
                             
                             <button type="button" class="default-btn  user-all-btn" (click)="coverInput.click()">
                                 <i class="fas fa-upload"></i> Izaberi Profilnu Sliku
@@ -316,7 +334,7 @@
                                         <select id="company_profile"
                                             formControlName="company_profile_type"
                                             class="form-control">
-                                            <option value="">-- Izaberite državu --</option>
+                                            <option value="">-- Izaberite profil --</option>
                                             <option *ngFor="let profile of profiles" [value]="profile.name">{{ profile.name }}</option>
                                         </select>
                                     </div>
@@ -355,23 +373,19 @@
                             <div class="payment-method">
                                 <p>
                                     <input type="radio" id="direct-bank-transfer" name="radio-group" checked>
-                                    <label for="direct-bank-transfer">Direktni Bankovni Transfer</label>
-                                    Make your payment directly into our bank account. Please use your Order
-                                    ID as the payment reference. Your order will not be shipped until the funds have cleared in our account.</p>
-                                <p>
-                                    <input type="radio" id="paypal" name="radio-group">
-                                    <label for="paypal">PayPal</label>
-                                </p>
+                                    <label for="direct-bank-transfer">Proces Uplate</label>
+                                    <p>Nakon sto kliknete na dugme "Sačuvaj profil", bićete preusmereni na stranicu  sa uputstvom za plaćanje gde možete preuzeti PDF fajl uplatnice. Takodje ista ce Vam biti poslata na email adressu sa kojom ste se registrovali.</p>
+                                    <p>Uplatite direktno na naš bankovni račun. Molimo vas da koristite svoj ID narudžbine kao referencu za uplatu. Vaša narudžbina neće biti otpremljena dok sredstva ne budu evidentirana na našem računu.</p>
                             </div>
                             <button type="submit" [disabled]="loading || profileForm.invalid" class="default-btn  user-all-btn">
                                 {{ loading ? 'Slanje…' : 'Sačuvaj profil' }}
                             </button>
+                            <p class="success" *ngIf="successMsg">{{ successMsg }}</p>
+                            <p class="error" *ngIf="errorMsg">{{ errorMsg }}</p>
                         </div>
                     </div>
                 </div>
             </div>
-                <p class="success" *ngIf="successMsg">{{ successMsg }}</p>
-                <p class="error" *ngIf="errorMsg">{{ errorMsg }}</p>
         </form>
     </div>
 </section>
