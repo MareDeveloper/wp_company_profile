@@ -123,7 +123,7 @@ export class CreateProfileComponent implements OnInit {
   ];
 
   workingDaysList = [
-    { id: 1, name: 'Ponedeljak ' },
+    { id: 1, name: 'Ponedeljak' },
     { id: 2, name: 'Utorak' },
     { id: 3, name: 'Sreda' },
     { id: 4, name: 'Četvrtak' },
