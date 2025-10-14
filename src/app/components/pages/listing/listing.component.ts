@@ -48,7 +48,7 @@ export class ListingComponent implements OnInit {
     // Set up form change subscription with debouncing
     this.filterForm.valueChanges
       .pipe(
-        debounceTime(800), // Wait 800ms after user stops typing
+        debounceTime(400), // Wait 400ms after user stops typing
         distinctUntilChanged() // Only emit when values actually change
       )
       .subscribe((formValue) => {
