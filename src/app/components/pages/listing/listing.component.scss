@@ -1,0 +1,149 @@
+/* Company Cover Image Consistent Sizing */
+.company-cover-image {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 8px;
+}
+
+/* Filter Actions Styling */
+.filter-actions {
+  padding: 15px;
+  background-color: #f8f9fa;
+  border-radius: 8px;
+  border: 1px solid #e9ecef;
+}
+
+/* Pagination Custom Styling */
+.pagination {
+  .page-link {
+    color: #6c757d;
+    border: 1px solid #dee2e6;
+    padding: 8px 16px;
+    
+    &:hover {
+      background-color: #e9ecef;
+      color: #495057;
+    }
+  }
+  
+  .page-item.active .page-link {
+    background-color: #007bff;
+    border-color: #007bff;
+    color: white;
+  }
+  
+  .page-item.disabled .page-link {
+    color: #6c757d;
+    background-color: #fff;
+    border-color: #dee2e6;
+    cursor: not-allowed;
+  }
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+  .listing-widget-section {
+    padding-top: 50px !important;
+  }
+  
+  .listing-section-right {
+    margin-bottom: 30px;
+  }
+  
+  .listing-right-form {
+    .row {
+      margin: 0;
+      
+      .col-auto, 
+      .col-lg-6, 
+      .col-sm-6 {
+        padding: 5px;
+        margin-bottom: 10px;
+      }
+    }
+    
+    label {
+      font-size: 14px;
+      margin-bottom: 5px;
+    }
+    
+    .form-control {
+      font-size: 14px;
+      padding: 8px 12px;
+    }
+    
+    .btn {
+      font-size: 12px;
+      padding: 6px 12px;
+    }
+  }
+  
+  .company-cover-image {
+    height: 200px;
+  }
+  
+  .place-list-item {
+    margin-bottom: 20px;
+    
+    .content h3 {
+      font-size: 18px;
+    }
+    
+    .content p {
+      font-size: 14px;
+    }
+  }
+  
+  .pagination {
+    .page-link {
+      padding: 6px 12px;
+      font-size: 14px;
+    }
+  }
+  
+  .filter-actions {
+    text-align: center;
+    
+    .btn {
+      width: 100%;
+      margin-bottom: 10px;
+    }
+  }
+}
+
+@media (max-width: 576px) {
+  .company-cover-image {
+    height: 180px;
+  }
+  
+  .pagination {
+    .page-link {
+      padding: 5px 10px;
+      font-size: 12px;
+    }
+  }
+  
+  .listing-right-form {
+    .row .col-auto {
+      width: 100%;
+      text-align: center;
+      margin-bottom: 15px;
+    }
+  }
+}
+
+/* Loading State */
+.spinner-border {
+  width: 3rem;
+  height: 3rem;
+}
+
+/* Sort Button Styling */
+.btn-outline-secondary {
+  &:hover {
+    background-color: #6c757d;
+    border-color: #6c757d;
+  }
+}

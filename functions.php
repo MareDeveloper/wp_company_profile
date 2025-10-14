@@ -595,10 +595,16 @@ function custom_get_all_companies($request) {
     $results = [];
     foreach ($query->posts as $post) {
         $acf_fields = function_exists('get_fields') ? get_fields($post->ID) : [];
+        
+        $title = get_the_title($post->ID);
+        
         $results[] = [
             'id' => $post->ID,
-            'type' => $post->post_type,
-            'title' => get_the_title($post->ID),
+            'post_type' => $post->post_type,
+            'title' => [
+                'rendered' => $title
+            ],
+            'name' => $title, // Add fallback name field
             'author' => get_the_author_meta('display_name', $post->post_author),
             'acf' => $acf_fields,
             'thumbnail' => get_the_post_thumbnail_url($post->ID, 'medium'),

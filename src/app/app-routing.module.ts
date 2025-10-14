@@ -50,7 +50,7 @@ const routes: Routes = [
     {path: 'privacy-policy', component: PrivacyPolicyComponent},
     {path: 'coming-soon', component: ComingSoonComponent},
     {path: 'listing', component: ListingComponent},
-    {path: 'listing-details', component: ListingDetailsComponent},
+    {path: 'listing-details/:id', component: ListingDetailsComponent},
     {path: 'blog', component: BlogComponent},
     {path: 'blog-details', component: BlogDetailsComponent},
     {path: 'contact', component: ContactComponent},

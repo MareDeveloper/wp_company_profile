@@ -13,12 +13,12 @@
                     <ul class="list">
                         <li><a routerLink="/">početna</a></li>
                         <li><i class='bx bx-chevron-right'></i></li>
-                        <li class="active">Listing</li>
+                        <li class="active">Lista Kompanija</li>
                     </ul>
                 </div>
 
                 <div class="col-lg-6 col-md-5">
-                    <p>Rezultati pretrage: <a routerLink="/listing">kategorije</a></p>
+                    <p>Rezultati pretrage: <a routerLink="/listing">Lista Kompanija</a></p>
                 </div>
             </div>
         </div>
@@ -30,43 +30,44 @@
         <div class="row">
             <div class="col-lg-4">
                 <div class="listing-section-right">
-                    <h3 class="title"> <i class="flaticon-filter"></i> Filters</h3>
+                    <h3 class="title"> <i class="flaticon-filter"></i> Pretraga</h3>
 
                     <div class="listing-right-form">
-                        <form>
-                            <div class="form-group">
-                                <i class='flaticon-filter'></i>
-                                <select class="form-control">
-                                    <option>All Listing Type</option>
-                                    <option>Restaurants</option>
-                                    <option>Events</option>
-                                    <option>Hotels</option>
-                                </select>	
-                            </div>
+                        <form [formGroup]="filterForm">
                             <div class="form-group">
                                 <i class='flaticon-loupe'></i>
-                                <input type="text" class="form-control" placeholder="What Are Searching*">
+                                <input type="text" class="form-control" formControlName="search" placeholder="Naziv Kompanije">
                             </div>
                             <div class="form-group">
                                 <i class='flaticon-menu'></i>
-                                <input type="text" class="form-control" placeholder="All Cities">
+                                <input type="text" class="form-control" formControlName="city" placeholder="Lokacija">
                             </div>
                             <div class="form-group">
                                 <i class='flaticon-list'></i>
-                                <select class="form-control">
-                                    <option>All Category</option>
-                                    <option>Restaurants</option>
-                                    <option>Events</option>
-                                    <option>Hotels</option>
-                                </select>	
-                            </div>
-                            <div class="form-group">
-                                <i class="flaticon-calendar"></i>
-                                <input type="text" class="form-control" placeholder="Date & Time">
+                                <input type="text" class="form-control" formControlName="category" placeholder="Kategorija Poslovanja">
                             </div>
                         </form>
+                        
+                        <!-- Filter Actions -->
+                        <div class="filter-actions mt-3">
+                            <button type="button" class="default-btn btn-sm me-2" (click)="clearFilters()" [disabled]="filtering">
+                                <i class="bx bx-x"></i> Obrisi Filter
+                            </button>
+                            <small class="text-muted d-block mt-2">
+                                <span *ngIf="filtering" class="text-info">
+                                    <span class="spinner-border spinner-border-sm me-1" role="status"></span>
+                                    Filtriranje kompanija...
+                                </span>
+                                <span *ngIf="!filtering">
+                                    Prikazivanje {{ paginatedCompanies.length }} od {{ filteredCompanies.length }} kompanija
+                                    <span *ngIf="filteredCompanies.length !== companies.length">
+                                        ({{ companies.length }} ukupno)
+                                    </span>
+                                </span>
+                            </small>
+                        </div>
                     </div>
-
+<!-- 
                     <div class="facilities-list">
                         <h3 class="facilities-title"> Facilities</h3>
 
@@ -108,11 +109,7 @@
                                 </div>
                             </li>
                         </ul>
-                    </div>
-
-                    <div class="col-lg-12 col-md-12 text-center">
-                        <button type="submit" class="default-btn border-radius">Filtriraj <i class='bx bx-plus'></i></button>
-                    </div>
+                    </div> -->
                 </div>
             </div>
 
@@ -120,21 +117,46 @@
                 <div class="listing-widget-into">
                     <div class="row">
                         <div class="col-lg-9 col-sm-9">
-                            <div class="listing-right-form">
-                                <div class="row">
-                                    <div class="form-group">
-                                        <label>Sort by:</label>
+                            <div class="listing-right-form" [formGroup]="filterForm" style="margin-bottom: 30px;">
+                                <div class="row align-items-center">
+                                    <div class="col-auto">
+                                        <label class="mb-0">Sortiraj po:</label>
                                     </div>
-                                    <div class="col-lg-7 col-sm-8">
-                                        <div class="form-group">
-                                            <i class='flaticon-filter'></i>
-                                            <select class="form-control">
-                                                <option>All Listing Type</option>
-                                                <option>Restaurants</option>
-                                                <option>Events</option>
-                                                <option>Hotels</option>
+                                    <div class="col-lg-6 col-sm-6">
+                                        <div class="form-group mb-0">
+                                            <select class="form-control" formControlName="sortBy">
+                                                <option value="name">Naziv kompanije</option>
+                                                <option value="city">Grad</option>
+                                                <option value="category">Kategorija</option>
+                                                <option value="date">Datum dodavanja</option>
                                             </select>	
                                         </div>
+                                    </div>
+                                    <div class="col-auto">
+                                        <button type="button" class="btn btn-outline-secondary btn-sm" (click)="toggleSortOrder()">
+                                            <i class="bx" [ngClass]="sortOrder === 'asc' ? 'bx-sort-up' : 'bx-sort-down'"></i>
+                                            {{ sortOrder === 'asc' ? 'A-Z' : 'Z-A' }}
+                                        </button>
+                                    </div>
+                                </div>
+                                <!-- Display context info -->
+                                <div class="row mt-2" *ngIf="getDisplayType() !== 'category' || pendingDisplayChange">
+                                    <div class="col-12">
+                                        <small class="text-muted">
+                                            <!-- Pending state -->
+                                            <span *ngIf="pendingDisplayChange">
+                                                <span class="spinner-border spinner-border-sm me-1" role="status"></span>
+                                                Prilagođavanje prikaza...
+                                            </span>
+                                            <!-- Normal state -->
+                                            <span *ngIf="!pendingDisplayChange && getDisplayType() !== 'category'">
+                                                <i class="bx bx-info-circle me-1"></i>
+                                                Prikazuje: 
+                                                <span *ngIf="getDisplayType() === 'company-name'" class="text-primary">Naziv kompanije</span>
+                                                <span *ngIf="getDisplayType() === 'city'" class="text-success">Lokacija</span>
+                                                (zbog aktivnog filtera)
+                                            </span>
+                                        </small>
                                     </div>
                                 </div>
                             </div>
@@ -148,85 +170,126 @@
                         </div>
                     </div>
 
-                    <div class="row">
-                        <ng-container *ngFor="let row of companies | slice:0:companies.length; let i = index">
+                    <!-- Loading State -->
+                    <div class="row" *ngIf="loading">
+                        <div class="col-12 text-center">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="sr-only">Učitavanje...</span>
+                            </div>
+                            <p>Učitavanje kompanija...</p>
+                        </div>
+                    </div>
+
+                    <!-- No Results State -->
+                    <div class="row" *ngIf="!loading && filteredCompanies.length === 0">
+                        <div class="col-12 text-center">
+                            <div class="alert alert-info">
+                                <h4>Nema pronađenih kompanija</h4>
+                                <p>Pokušajte prilagoditi svoje filtre kako biste pronašli više kompanija.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Companies List -->
+                    <div class="row position-relative" *ngIf="!loading && paginatedCompanies.length > 0" [ngClass]="{'opacity-75': pendingDisplayChange}">
+                        <ng-container *ngFor="let row of paginatedCompanies | slice:0:paginatedCompanies.length; let i = index">
                             <div class="row" *ngIf="i % 2 === 0">
-                                <div class="col-lg-6 col-md-6" *ngIf="companies[i]">
+                                <div class="col-lg-6 col-md-6" *ngIf="paginatedCompanies[i]">
                                     <div class="place-list-item">
                                         <div class="images">
-                                            <a [routerLink]="['/listing-details', companies[i].id]" class="images-list">
-                                                <img [src]="companies[i].acf?.cover_image?.sizes?.medium" alt="Images">
+                                            <a [routerLink]="['/listing-details', paginatedCompanies[i].id]" class="images-list">
+                                                <img [src]="paginatedCompanies[i].acf?.cover_image?.sizes?.medium || paginatedCompanies[i].acf?.cover_image?.url" 
+                                                     alt="Company Image" class="company-cover-image">
                                             </a>
                                             <div class="place-profile">
-                                                <img [src]="companies[i].acf?.company_logo?.url" alt="Images">
-                                                <h3>By, {{ companies[i].acf?.first_name }}</h3>
+                                                <img [src]="paginatedCompanies[i].acf?.company_logo?.url" alt="Company Logo">
+                                                <h3>, {{ paginatedCompanies[i].acf?.first_name }}</h3>
                                             </div>
                                             <!-- Continue from here -->
-                                            <div class="place-status bg-dark-orange" *ngIf="companies[i].isOpen">
-                                                <a [routerLink]="['/listing-details', companies[i].id]"><h3>Open Now</h3></a>
+                                            <div class="place-status bg-dark-orange" *ngIf="paginatedCompanies[i].isOpen">
+                                                <a [routerLink]="['/listing-details', paginatedCompanies[i].id]"><h3>Otvoreno</h3></a>
                                             </div>
-                                            <div class="place-status bg-dark-orange" *ngIf="!companies[i].isOpen">
-                                                <a [routerLink]="['/listing-details', companies[i].id]"><h3>Closed</h3></a>
+                                            <div class="place-status bg-dark-orange" *ngIf="!paginatedCompanies[i].isOpen">
+                                                <a [routerLink]="['/listing-details', paginatedCompanies[i].id]"><h3>Zatvoreno</h3></a>
                                             </div>
                                             <div class="place-tag">
-                                                <ul>
-                                                    <li><a [routerLink]="['/listing']"><i class="flaticon-place"></i></a></li>
-                                                    <li><a [routerLink]="['/listing']"><i class="flaticon-like"></i></a></li>
-                                                    <li><a [routerLink]="['/listing']"><i class="flaticon-workflow"></i></a></li>
-                                                </ul>
-                                                <span><a href="#">{{ companies[i].price }}</a></span>
-                                                <h3 class="title"><a [routerLink]="['/listing-details', companies[i].id]">{{ companies[i].category }}</a></h3>
+                                                <h3 class="title" [ngClass]="'display-' + getDisplayType()">
+                                                    <a [routerLink]="['/listing-details', paginatedCompanies[i].id]">
+                                                        <!-- Pending state -->
+                                                        <span *ngIf="pendingDisplayChange" class="text-muted">
+                                                            <span class="spinner-border spinner-border-sm me-1" role="status"></span>
+                                                            Ažuriranje...
+                                                        </span>
+                                                        <!-- Normal state -->
+                                                        <span *ngIf="!pendingDisplayChange">
+                                                            <i *ngIf="getDisplayType() === 'company-name'" class="bx bx-building me-1"></i>
+                                                            <i *ngIf="getDisplayType() === 'city'" class="bx bx-map me-1"></i>
+                                                            <i *ngIf="getDisplayType() === 'category'" class="bx bx-category me-1"></i>
+                                                            {{ getPrimaryDisplayInfo(paginatedCompanies[i]) }}
+                                                        </span>
+                                                    </a>
+                                                </h3>
                                             </div>
                                         </div>
                                         <div class="content">
-                                            <a [routerLink]="['/listing-details', companies[i].id]"><h3>{{ companies[i].name }}</h3></a>
-                                            <p><i class="flaticon-cursor"></i> {{ companies[i].address }}</p>
+                                            <a [routerLink]="['/listing-details', paginatedCompanies[i].id]"><h3>{{ paginatedCompanies[i].title?.rendered || paginatedCompanies[i].title || paginatedCompanies[i].name }}</h3></a>
+                                            <p><i class="flaticon-cursor"></i> {{ paginatedCompanies[i].acf?.company_city || paginatedCompanies[i].address }}</p>
                                             <ul class="place-rating">
-                                                <li><a [routerLink]="['/listing']">{{ companies[i].rating }}</a></li>
+                                                <li><a [routerLink]="['/listing']">{{ paginatedCompanies[i].rating || 0 }}</a></li>
                                                 <li>
                                                     <ng-container *ngFor="let star of [1,2,3,4,5]; let j = index">
-                                                        <i class="bx bxs-star" [ngClass]="{'icon-color': star <= companies[i].rating}"></i>
+                                                        <i class="bx bxs-star" [ngClass]="{'icon-color': star <= (paginatedCompanies[i].rating || 0)}"></i>
                                                     </ng-container>
                                                 </li>
                                             </ul>
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col-lg-6 col-md-6" *ngIf="companies[i+1]">
+                                <div class="col-lg-6 col-md-6" *ngIf="paginatedCompanies[i+1]">
                                     <div class="place-list-item">
                                         <div class="images">
-                                            <a [routerLink]="['/listing-details', companies[i+1].id]" class="images-list">
-                                                <img [src]="companies[i+1].acf?.cover_image?.sizes?.medium" alt="Images">
+                                            <a [routerLink]="['/listing-details', paginatedCompanies[i+1].id]" class="images-list">
+                                                <img [src]="paginatedCompanies[i+1].acf?.cover_image?.sizes?.medium || paginatedCompanies[i+1].acf?.cover_image?.url" 
+                                                     alt="Company Image" class="company-cover-image">
                                             </a>
                                             <div class="place-profile">
-                                                <img [src]="companies[i+1].acf?.company_logo?.url" alt="Images">
-                                                <h3>By, {{ companies[i+1].acf?.first_name }}</h3>
+                                                <img [src]="paginatedCompanies[i+1].acf?.company_logo?.url" alt="Company Logo">
+                                                <h3>Po, {{ paginatedCompanies[i+1].acf?.first_name }}</h3>
                                             </div>
                                             <!-- Continue from here -->
-                                            <div class="place-status bg-dark-orange" *ngIf="companies[i+1].isOpen">
-                                                <a [routerLink]="['/listing-details', companies[i+1].id]"><h3>Open Now</h3></a>
+                                            <div class="place-status bg-dark-orange" *ngIf="paginatedCompanies[i+1].isOpen">
+                                                <a [routerLink]="['/listing-details', paginatedCompanies[i+1].id]"><h3>Otvoreno</h3></a>
                                             </div>
-                                            <div class="place-status bg-dark-orange" *ngIf="!companies[i+1].isOpen">
-                                                <a [routerLink]="['/listing-details', companies[i+1].id]"><h3>Closed</h3></a>
+                                            <div class="place-status bg-dark-orange" *ngIf="!paginatedCompanies[i+1].isOpen">
+                                                <a [routerLink]="['/listing-details', paginatedCompanies[i+1].id]"><h3>Zatvoreno</h3></a>
                                             </div>
                                             <div class="place-tag">
-                                                <ul>
-                                                    <li><a [routerLink]="['/listing']"><i class="flaticon-place"></i></a></li>
-                                                    <li><a [routerLink]="['/listing']"><i class="flaticon-like"></i></a></li>
-                                                    <li><a [routerLink]="['/listing']"><i class="flaticon-workflow"></i></a></li>
-                                                </ul>
-                                                <span><a href="#">{{ companies[i+1].price }}</a></span>
-                                                <h3 class="title"><a [routerLink]="['/listing-details', companies[i+1].id]">{{ companies[i+1].category }}</a></h3>
+                                                <h3 class="title" [ngClass]="'display-' + getDisplayType()">
+                                                    <a [routerLink]="['/listing-details', paginatedCompanies[i+1].id]">
+                                                        <!-- Pending state -->
+                                                        <span *ngIf="pendingDisplayChange" class="text-muted">
+                                                            <span class="spinner-border spinner-border-sm me-1" role="status"></span>
+                                                            Ažuriranje...
+                                                        </span>
+                                                        <!-- Normal state -->
+                                                        <span *ngIf="!pendingDisplayChange">
+                                                            <i *ngIf="getDisplayType() === 'company-name'" class="bx bx-building me-1"></i>
+                                                            <i *ngIf="getDisplayType() === 'city'" class="bx bx-map me-1"></i>
+                                                            <i *ngIf="getDisplayType() === 'category'" class="bx bx-category me-1"></i>
+                                                            {{ getPrimaryDisplayInfo(paginatedCompanies[i+1]) }}
+                                                        </span>
+                                                    </a>
+                                                </h3>
                                             </div>
                                         </div>
                                         <div class="content">
-                                            <a [routerLink]="['/listing-details', companies[i+1].id]"><h3>{{ companies[i+1].name }}</h3></a>
-                                            <p><i class="flaticon-cursor"></i> {{ companies[i+1].address }}</p>
+                                            <a [routerLink]="['/listing-details', paginatedCompanies[i+1].id]"><h3>{{ paginatedCompanies[i+1].title?.rendered || paginatedCompanies[i+1].title || paginatedCompanies[i+1].name }}</h3></a>
+                                            <p><i class="flaticon-cursor"></i> {{ paginatedCompanies[i+1].acf?.company_city || paginatedCompanies[i+1].address }}</p>
                                             <ul class="place-rating">
-                                                <li><a [routerLink]="['/listing']">{{ companies[i+1].rating }}</a></li>
+                                                <li><a [routerLink]="['/listing']">{{ paginatedCompanies[i+1].rating || 0 }}</a></li>
                                                 <li>
                                                     <ng-container *ngFor="let star of [1,2,3,4,5]; let j = index">
-                                                        <i class="bx bxs-star" [ngClass]="{'icon-color': j < companies[i+1].rating}"></i>
+                                                        <i class="bx bxs-star" [ngClass]="{'icon-color': j < (paginatedCompanies[i+1].rating || 0)}"></i>
                                                     </ng-container>
                                                 </li>
                                             </ul>
@@ -236,8 +299,36 @@
                             </div>
                         </ng-container>
 
-                        <div class="col-lg-12 text-center"> 
-                            <a routerLink="/listing" class="default-btn border-radius">Load More <i class='bx bx-plus'></i></a>
+                        <!-- Pagination -->
+                        <div class="col-lg-12" *ngIf="totalPages > 1">
+                            <nav aria-label="Company listing pagination">
+                                <ul class="pagination justify-content-center">
+                                    <li class="page-item" [class.disabled]="currentPage === 1">
+                                        <button class="page-link" (click)="changePage(currentPage - 1)" [disabled]="currentPage === 1">
+                                            <i class="bx bx-chevron-left"></i>
+                                        </button>
+                                    </li>
+                                    
+                                    <li class="page-item" 
+                                        *ngFor="let page of [].constructor(totalPages); let i = index" 
+                                        [class.active]="i + 1 === currentPage">
+                                        <button class="page-link" (click)="changePage(i + 1)">{{ i + 1 }}</button>
+                                    </li>
+                                    
+                                    <li class="page-item" [class.disabled]="currentPage === totalPages">
+                                        <button class="page-link" (click)="changePage(currentPage + 1)" [disabled]="currentPage === totalPages">
+                                            <i class="bx bx-chevron-right"></i>
+                                        </button>
+                                    </li>
+                                </ul>
+                            </nav>
+                            
+                            <div class="text-center mt-3">
+                                <small class="text-muted">
+                                    Strana {{ currentPage }} od {{ totalPages }} 
+                                    ({{ filteredCompanies.length }} kompanija ukupno)
+                                </small>
+                            </div>
                         </div>
                     </div>
                 </div>
