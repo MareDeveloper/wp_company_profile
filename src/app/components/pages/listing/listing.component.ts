@@ -112,12 +112,6 @@ export class ListingComponent implements OnInit {
     this.WpServicesService.getAllCompanies().subscribe({
       next: (data) => {
         this.companies = data;
-        console.log('Total companies loaded:', this.companies.length);
-        if (this.companies.length > 0) {
-          console.log('First company sample:', this.companies[0]);
-          console.log('Company title structure:', this.companies[0].title);
-          console.log('Company name for search:', this.companies[0].title?.rendered || this.companies[0].title || 'NO TITLE FOUND');
-        }
         this.applyFilters();
         this.loading = false;
       },
@@ -129,9 +123,6 @@ export class ListingComponent implements OnInit {
 
   applyFilters() {
     const { city, category, search, sortBy } = this.filterForm.value;
-    
-    console.log('Filter values:', { city, category, search, sortBy });
-    console.log('Companies available:', this.companies.length);
     
     // If no companies loaded yet, return early
     if (!this.companies || this.companies.length === 0) {
