@@ -135,7 +135,6 @@ export class ListingComponent implements OnInit {
     
     // If no companies loaded yet, return early
     if (!this.companies || this.companies.length === 0) {
-      console.log('No companies to filter');
       this.filteredCompanies = [];
       this.updatePagination();
       this.filtering = false;
