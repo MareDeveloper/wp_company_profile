@@ -278,10 +278,26 @@
                                         <input *ngIf="selectedWorkingDay" type="text" [formControl]="workingHoursForm.get('workingHourInput')" placeholder="npr. 09:00-17:00" style="width: 120px; margin-left: 8px;" />
                                         <button *ngIf="selectedWorkingDay && workingHourInput" type="button" (click)="addWorkingHour()" class="default-btn user-all-btn" style="margin-left: 8px;">Dodaj</button>
                                     </div>
-                                    <ul *ngIf="workingHours.length" style="margin-top: 10px;" >
+                                    <ul *ngIf="workingHours.length" class="working-hours-list">
                                         <li *ngFor="let wh of workingHours; let i = index">
-                                            <strong>{{ wh.day }}:</strong> {{ wh.hours }}
-                                            <button type="button" (click)="removeWorkingHour(i)" style="margin-left: 8px; color: red;">Ukloni</button>
+                                            <span class="day-time">
+                                                <strong>{{ wh.day }}:</strong> {{ wh.hours }}
+                                            </span>
+                                            <button 
+                                                *ngIf="canCopyToNextDay(wh.day)" 
+                                                type="button" 
+                                                (click)="copyToNextDay(wh.day, wh.hours)" 
+                                                class="copy-btn"
+                                                title="Kopiraj vreme za {{ getNextDay(wh.day) }}">
+                                                <i class="fas fa-copy"></i> Kopiraj za {{ getNextDay(wh.day) }}
+                                            </button>
+                                            <button 
+                                                type="button" 
+                                                (click)="removeWorkingHour(i)" 
+                                                class="remove-btn"
+                                                title="Ukloni ovaj dan">
+                                                <i class="fas fa-trash"></i> Ukloni
+                                            </button>
                                         </li>
                                     </ul>
                                 </div>

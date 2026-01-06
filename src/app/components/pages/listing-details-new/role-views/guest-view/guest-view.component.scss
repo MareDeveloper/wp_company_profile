@@ -1,0 +1,261 @@
+.guest-view-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.guest-notice {
+  background: linear-gradient(135deg, var(--mainColor) 0%, #eb5e28ab 100%);
+  border-radius: 12px;
+  margin-bottom: 30px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(241, 67, 0, 0.15);
+}
+
+.notice-content {
+  display: flex;
+  align-items: center;
+  padding: 25px 30px;
+  color: white;
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+    text-align: center;
+    padding: 20px;
+  }
+}
+
+.notice-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 20px;
+
+  i {
+    font-size: 24px;
+    color: white;
+  }
+
+  @media (max-width: 768px) {
+    margin-right: 0;
+    margin-bottom: 15px;
+  }
+}
+
+.notice-text {
+  flex: 1;
+  margin-right: 20px;
+
+  h4 {
+    margin: 0 0 8px 0;
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  p {
+    margin: 0;
+    font-size: 14px;
+    opacity: 0.9;
+  }
+
+  @media (max-width: 768px) {
+    margin-right: 0;
+    margin-bottom: 20px;
+  }
+}
+
+.notice-actions {
+  display: flex;
+  gap: 10px;
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+    width: 100%;
+  }
+}
+
+.login-btn, .register-btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+
+  i {
+    margin-right: 8px;
+    font-size: 16px;
+  }
+
+  &:hover {
+    transform: translateY(-1px);
+  }
+}
+
+.login-btn {
+  background: rgba(255,255,255,0.2);
+  color: white;
+  border: 1px solid rgba(255,255,255,0.3);
+
+  &:hover {
+    background: rgba(255,255,255,0.3);
+  }
+}
+
+.register-btn {
+  background: white;
+  color: var(--mainColor);
+
+  &:hover {
+    background: #f8f9fa;
+  }
+}
+
+.cta-section {
+  background: #f8f9fa;
+  border-radius: 12px;
+  margin-top: 30px;
+  overflow: hidden;
+}
+
+.cta-content {
+  padding: 40px 30px;
+  text-align: center;
+
+  @media (max-width: 768px) {
+    padding: 30px 20px;
+  }
+}
+
+.cta-icon {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--mainColor) 0%, #eb5e28ab 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px auto;
+
+  i {
+    font-size: 32px;
+    color: white;
+  }
+}
+
+.cta-text {
+  margin-bottom: 30px;
+
+  h3 {
+    font-size: 24px;
+    font-weight: 700;
+    color: #333;
+    margin: 0 0 15px 0;
+  }
+
+  p {
+    font-size: 16px;
+    color: #666;
+    margin: 0 0 20px 0;
+  }
+}
+
+.benefits-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  text-align: left;
+  display: inline-block;
+
+  li {
+    display: flex;
+    align-items: center;
+    padding: 8px 0;
+    font-size: 14px;
+    color: #666;
+
+    i {
+      color: var(--mainColor);
+      margin-right: 12px;
+      font-size: 16px;
+    }
+  }
+}
+
+.cta-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+.primary-cta-btn {
+  background: var(--mainColor);
+  color: white;
+  border: none;
+  padding: 15px 30px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+
+  i {
+    margin-right: 10px;
+    font-size: 18px;
+  }
+
+  &:hover {
+    background: #d63900;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(241, 67, 0, 0.3);
+  }
+}
+
+.secondary-cta-btn {
+  background: transparent;
+  color: #666;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: underline;
+
+  &:hover {
+    color: var(--mainColor);
+  }
+}
+
+// Responsive adjustments
+@media (max-width: 768px) {
+  .guest-view-container {
+    padding: 15px;
+  }
+
+  .cta-text h3 {
+    font-size: 20px;
+  }
+
+  .benefits-list {
+    text-align: center;
+    display: block;
+  }
+
+  .primary-cta-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}

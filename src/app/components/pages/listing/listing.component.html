@@ -197,7 +197,7 @@
                                 <div class="col-lg-6 col-md-6" *ngIf="paginatedCompanies[i]">
                                     <div class="place-list-item">
                                         <div class="images">
-                                            <a [routerLink]="['/listing-details', paginatedCompanies[i].id]" class="images-list">
+                                            <a [routerLink]="['/listing-details-new', paginatedCompanies[i].id]" class="images-list">
                                                 <img [src]="paginatedCompanies[i].acf?.cover_image?.sizes?.medium || paginatedCompanies[i].acf?.cover_image?.url" 
                                                      alt="Company Image" class="company-cover-image">
                                             </a>
@@ -207,14 +207,14 @@
                                             </div>
                                             <!-- Continue from here -->
                                             <div class="place-status bg-dark-orange" *ngIf="paginatedCompanies[i].isOpen">
-                                                <a [routerLink]="['/listing-details', paginatedCompanies[i].id]"><h3>Otvoreno</h3></a>
+                                                <a [routerLink]="['/listing-details-new', paginatedCompanies[i].id]"><h3>Otvoreno</h3></a>
                                             </div>
                                             <div class="place-status bg-dark-orange" *ngIf="!paginatedCompanies[i].isOpen">
-                                                <a [routerLink]="['/listing-details', paginatedCompanies[i].id]"><h3>Zatvoreno</h3></a>
+                                                <a [routerLink]="['/listing-details-new', paginatedCompanies[i].id]"><h3>Zatvoreno</h3></a>
                                             </div>
                                             <div class="place-tag">
                                                 <h3 class="title" [ngClass]="'display-' + getDisplayType()">
-                                                    <a [routerLink]="['/listing-details', paginatedCompanies[i].id]">
+                                                    <a [routerLink]="['/listing-details-new', paginatedCompanies[i].id]">
                                                         <!-- Pending state -->
                                                         <span *ngIf="pendingDisplayChange" class="text-muted">
                                                             <span class="spinner-border spinner-border-sm me-1" role="status"></span>
@@ -232,7 +232,7 @@
                                             </div>
                                         </div>
                                         <div class="content">
-                                            <a [routerLink]="['/listing-details', paginatedCompanies[i].id]"><h3>{{ paginatedCompanies[i].title?.rendered || paginatedCompanies[i].title || paginatedCompanies[i].name }}</h3></a>
+                                            <a [routerLink]="['/listing-details-new', paginatedCompanies[i].id]"><h3>{{ paginatedCompanies[i].title?.rendered || paginatedCompanies[i].title || paginatedCompanies[i].name }}</h3></a>
                                             <p><i class="flaticon-cursor"></i> {{ paginatedCompanies[i].acf?.company_city || paginatedCompanies[i].address }}</p>
                                             <ul class="place-rating">
                                                 <li><a [routerLink]="['/listing']">{{ paginatedCompanies[i].rating || 0 }}</a></li>
@@ -248,7 +248,7 @@
                                 <div class="col-lg-6 col-md-6" *ngIf="paginatedCompanies[i+1]">
                                     <div class="place-list-item">
                                         <div class="images">
-                                            <a [routerLink]="['/listing-details', paginatedCompanies[i+1].id]" class="images-list">
+                                            <a [routerLink]="['/listing-details-new', paginatedCompanies[i+1].id]" class="images-list">
                                                 <img [src]="paginatedCompanies[i+1].acf?.cover_image?.sizes?.medium || paginatedCompanies[i+1].acf?.cover_image?.url" 
                                                      alt="Company Image" class="company-cover-image">
                                             </a>
@@ -258,14 +258,14 @@
                                             </div>
                                             <!-- Continue from here -->
                                             <div class="place-status bg-dark-orange" *ngIf="paginatedCompanies[i+1].isOpen">
-                                                <a [routerLink]="['/listing-details', paginatedCompanies[i+1].id]"><h3>Otvoreno</h3></a>
+                                                <a [routerLink]="['/listing-details-new', paginatedCompanies[i+1].id]"><h3>Otvoreno</h3></a>
                                             </div>
                                             <div class="place-status bg-dark-orange" *ngIf="!paginatedCompanies[i+1].isOpen">
-                                                <a [routerLink]="['/listing-details', paginatedCompanies[i+1].id]"><h3>Zatvoreno</h3></a>
+                                                <a [routerLink]="['/listing-details-new', paginatedCompanies[i+1].id]"><h3>Zatvoreno</h3></a>
                                             </div>
                                             <div class="place-tag">
                                                 <h3 class="title" [ngClass]="'display-' + getDisplayType()">
-                                                    <a [routerLink]="['/listing-details', paginatedCompanies[i+1].id]">
+                                                    <a [routerLink]="['/listing-details-new', paginatedCompanies[i+1].id]">
                                                         <!-- Pending state -->
                                                         <span *ngIf="pendingDisplayChange" class="text-muted">
                                                             <span class="spinner-border spinner-border-sm me-1" role="status"></span>
@@ -283,7 +283,7 @@
                                             </div>
                                         </div>
                                         <div class="content">
-                                            <a [routerLink]="['/listing-details', paginatedCompanies[i+1].id]"><h3>{{ paginatedCompanies[i+1].title?.rendered || paginatedCompanies[i+1].title || paginatedCompanies[i+1].name }}</h3></a>
+                                            <a [routerLink]="['/listing-details-new', paginatedCompanies[i+1].id]"><h3>{{ paginatedCompanies[i+1].title?.rendered || paginatedCompanies[i+1].title || paginatedCompanies[i+1].name }}</h3></a>
                                             <p><i class="flaticon-cursor"></i> {{ paginatedCompanies[i+1].acf?.company_city || paginatedCompanies[i+1].address }}</p>
                                             <ul class="place-rating">
                                                 <li><a [routerLink]="['/listing']">{{ paginatedCompanies[i+1].rating || 0 }}</a></li>

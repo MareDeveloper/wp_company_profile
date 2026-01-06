@@ -1,6 +1,78 @@
 (function($) {
     'use strict';
 
+    // Content Protection - Additional JavaScript Layer
+    (function() {
+        // Check if we're in development mode
+        var isDevelopment = window.location.href.includes('localhost:4200') || 
+                           window.location.href.includes('127.0.0.1:4200') ||
+                           window.location.href.includes('localhost:4201') ||
+                           window.location.href.includes('127.0.0.1:4201');
+        
+        if (isDevelopment) {
+            console.log('🚀 Development mode detected - JS content protection disabled');
+            return; // Exit early if in development
+        }
+
+        // Disable common shortcuts
+        document.addEventListener('keydown', function(e) {
+            // F12, Ctrl+Shift+I, Ctrl+Shift+J, Ctrl+U, Ctrl+S
+            if (e.keyCode === 123 || // F12
+                (e.ctrlKey && e.shiftKey && e.keyCode === 73) || // Ctrl+Shift+I
+                (e.ctrlKey && e.shiftKey && e.keyCode === 74) || // Ctrl+Shift+J  
+                (e.ctrlKey && e.keyCode === 85) || // Ctrl+U
+                (e.ctrlKey && e.keyCode === 83) || // Ctrl+S
+                (e.ctrlKey && e.keyCode === 67) || // Ctrl+C
+                (e.ctrlKey && e.keyCode === 86) || // Ctrl+V
+                (e.ctrlKey && e.keyCode === 88) || // Ctrl+X
+                (e.ctrlKey && e.keyCode === 65) || // Ctrl+A
+                (e.ctrlKey && e.keyCode === 70) || // Ctrl+F
+                (e.ctrlKey && e.keyCode === 80)) { // Ctrl+P
+                e.preventDefault();
+                e.stopPropagation();
+                return false;
+            }
+        });
+
+        // Disable right-click
+        document.addEventListener('contextmenu', function(e) {
+            e.preventDefault();
+            return false;
+        });
+
+        // Clear clipboard periodically
+        setInterval(function() {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText('');
+            }
+        }, 2000);
+
+        // Detect and block screenshots (limited effectiveness)
+        document.addEventListener('keydown', function(e) {
+            // Print Screen
+            if (e.keyCode === 44) {
+                e.preventDefault();
+                alert('Screenshots are not allowed on this website.');
+                return false;
+            }
+        });
+
+        // Additional protection against developer tools
+        var devtools = {open: false, orientation: null};
+        setInterval(function() {
+            if (window.outerHeight - window.innerHeight > 160 || 
+                window.outerWidth - window.innerWidth > 160) {
+                if (!devtools.open) {
+                    devtools.open = true;
+                    console.clear();
+                    document.body.innerHTML = '<div style="position:fixed;top:0;left:0;width:100%;height:100%;background:#000;color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;z-index:999999;">Content Protection Active - Developer Tools Detected</div>';
+                }
+            } else {
+                devtools.open = false;
+            }
+        }, 500);
+    })();
+
     // Mean Menu JS
     jQuery('.mean-menu').meanmenu({ 
         meanScreenWidth: "991"

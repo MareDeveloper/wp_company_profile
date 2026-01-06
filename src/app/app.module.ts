@@ -36,6 +36,14 @@ import { ForgotPasswordComponent } from './components/pages/forgot-password/forg
 import { ResetPasswordComponent } from './components/pages/reset-password/reset-password.component';
 import { ProfileCompleteComponent } from './components/pages/profile-complete/profile-complete.component';
 
+// NEW LISTING DETAILS COMPONENTS
+import { ListingDetailsContainerComponent } from './components/pages/listing-details-new/container/listing-details-container.component';
+import { CompanyInfoComponent } from './components/pages/listing-details-new/shared/company-info/company-info.component';
+import { ContactDisplayComponent } from './components/pages/listing-details-new/shared/contact-display/contact-display.component';
+import { GalleryDisplayComponent } from './components/pages/listing-details-new/shared/gallery-display/gallery-display.component';
+import { ProfileFeaturesService } from './components/pages/listing-details-new/services/profile-features.service';
+import { SessionTimeoutWarningComponent } from './components/common/session-timeout-warning/session-timeout-warning.component';
+
 // SETUP
 import { JwtInterceptor } from './jwt.interceptor';
 import { AuthService } from './auth.service';
@@ -78,7 +86,13 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
     CreateProfileComponent,
     ForgotPasswordComponent,
     ResetPasswordComponent,
-    ProfileCompleteComponent
+    ProfileCompleteComponent,
+    // NEW LISTING DETAILS COMPONENTS
+    ListingDetailsContainerComponent,
+    CompanyInfoComponent,
+    ContactDisplayComponent,
+    GalleryDisplayComponent,
+    SessionTimeoutWarningComponent
   ],
   imports: [
     BrowserModule,
@@ -96,6 +110,7 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
   ],
   providers: [
     AuthService,
+    ProfileFeaturesService,
     {
       provide: HTTP_INTERCEPTORS,
       useClass: JwtInterceptor,

@@ -1,0 +1,223 @@
+<!-- Gallery Widget -->
+<div class="gallery-widget">
+  <!-- Header -->
+  <div class="widget-header">
+    <h3>{{ getGalleryTitle() }}</h3>
+    <div class="gallery-info" *ngIf="company && galleryInfo && userType === 'company-owner'">
+      <span class="photo-count">{{ allPhotos.length }} fotografija</span>
+      <span class="profile-type" [ngClass]="galleryInfo.profile_type">
+        {{ galleryInfo.profile_type.replace('_', ' ') | titlecase }}
+      </span>
+    </div>
+  </div>
+
+  <!-- Profile Upgrade Notice for Basic Profile (ONLY for company owner) -->
+  <div class="upgrade-notice" *ngIf="galleryInfo?.profile_type === 'basic_profile' && userType === 'company-owner'">
+    <div class="notice-content">
+      <i class="fa fa-star"></i>
+      <p>{{ getProfileUpgradeMessage() }}</p>
+    </div>
+  </div>
+
+  <!-- Gallery Content -->
+  <div *ngIf="hasGallery() && canShowGallery(); else emptyOrRestrictedGallery">
+    
+    <!-- Blurred Gallery for Guests -->
+    <div class="blurred-gallery-wrapper" *ngIf="isGuestWithBlurredAccess()">
+      <div class="gallery-grid blurred">
+        <!-- Show blurred placeholder photos -->
+        <div class="photo-item blurred" *ngFor="let photo of allPhotos.slice(0, 4)">
+          <img [src]="photo.url" [alt]="photo.alt" loading="lazy">
+          <div class="photo-overlay"></div>
+        </div>
+      </div>
+      
+      <!-- Unlock Gallery Overlay -->
+      <div class="unlock-gallery-overlay">
+        <div class="unlock-content">
+          <i class="fa fa-lock"></i>
+          <h4>Registrujte se da biste videli galeriju</h4>
+          <p>{{ allPhotos.length }} fotografija dostupno. Kreirajte nalog da biste videli sve fotografije.</p>
+          <a routerLink="/login-register" class="unlock-btn">
+            <i class="fa fa-user"></i>
+            Registrujte se sada
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Normal Gallery (for logged in users) -->
+    <div *ngIf="!isGuestWithBlurredAccess()">
+      <!-- Photo Grid -->
+      <div class="gallery-grid">
+        <!-- Photos -->
+        <div 
+          class="photo-item" 
+          *ngFor="let photo of visiblePhotos; let i = index; trackBy: trackByPhotoId"
+          (click)="openSlider(i)">
+          <img [src]="photo.url" [alt]="photo.alt" loading="lazy">
+          <div class="photo-overlay">
+            <i class="fa fa-search-plus"></i>
+          </div>
+          
+          <!-- Delete button for company owner (always visible, all gallery photos) -->
+          <button 
+            class="delete-photo-btn" 
+            *ngIf="canDeletePhotos()"
+            (click)="deletePhoto(photo.id); $event.stopPropagation()"
+            title="Obriši fotografiju">
+            <i class="fa-solid fa-trash"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Upload Section (below photos) -->
+      <div class="upload-section" *ngIf="canUploadPhotos()">
+        <button class="upload-btn-large" (click)="triggerFileInput()">
+          <i class="fa fa-plus"></i>
+          <span>Dodajte Novu Sliku</span>
+          <div class="slots-info" *ngIf="galleryInfo">
+            {{ galleryInfo.remaining_slots }} / {{ galleryInfo.max_photos }} preostalih mesta
+          </div>
+        </button>
+      </div>
+
+      <!-- Limited Access Notice for physical-person -->
+      <div class="limited-access" *ngIf="isPhysicalPersonWithLimitedAccess()">
+        <div class="limited-content">
+          <i class="fa fa-lock"></i>
+          <p>{{ getHiddenPhotosCount() }} više fotografija dostupno. Nadogradite Vaš nalog da biste videli sve fotografije.</p>
+        </div>
+      </div>
+
+      <!-- Upgrade Notice for Standard Profile (ONLY for company owner) -->
+      <div class="upgrade-notice" *ngIf="galleryInfo?.profile_type === 'standard_profile' && galleryInfo.remaining_slots === 0 && userType === 'company-owner'">
+        <div class="notice-content">
+          <i class="fa fa-star"></i>
+          <p>{{ getProfileUpgradeMessage() }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Empty or Restricted Gallery State -->
+  <ng-template #emptyOrRestrictedGallery>
+    <div class="empty-gallery">
+      <div class="empty-content">
+        <i class="fa fa-images"></i>
+        
+        <!-- Basic profile restriction with upgrade notice -->
+        <div *ngIf="galleryInfo?.profile_type === 'basic_profile' || profileFeatures?.profileType === 'basic_profile'">
+          
+          <!-- Message for Company Owner (shows profile type) -->
+          <p class="restriction-message" *ngIf="userType === 'company-owner'">
+            Galerija nije dostupna za Osnovni profil.
+          </p>
+          
+          <!-- Message for Other Users (anonymous, doesn't reveal profile type) -->
+          <p class="restriction-message" *ngIf="userType !== 'company-owner'">
+            Profil još uvek nema galeriju slika.
+          </p>
+          
+          <!-- Upgrade Notice - ONLY for Company Owner -->
+          <div class="upgrade-notice-box" *ngIf="shouldShowUpgradeNotice()">
+            <div class="notice-header">
+              <i class="fa fa-star"></i>
+              <h4>Nadogradite Vaš Profil</h4>
+            </div>
+            <ul class="benefits-list">
+              <li *ngFor="let suggestion of getUpgradeSuggestions()">
+                <i class="fa fa-check"></i>
+                <span>{{ suggestion }}</span>
+              </li>
+            </ul>
+            <a href="/pricing" class="upgrade-btn-link">
+              Pogledajte Cene
+              <i class="fa fa-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+        
+        <!-- Empty gallery -->
+        <div *ngIf="canShowGallery()">
+          <p *ngIf="!canUploadPhotos()">Slike nisu dostupne.</p>
+          <p *ngIf="canUploadPhotos()">Vaša galerija je prazna. Dodajte prvu sliku!</p>
+          <button class="upload-btn" *ngIf="canUploadPhotos()" (click)="triggerFileInput()">
+            <i class="fa fa-plus"></i>
+            Dodajte Sliku
+          </button>
+        </div>
+      </div>
+    </div>
+  </ng-template>
+
+  <!-- Upload Progress -->
+  <div class="upload-progress" *ngIf="isUploading">
+    <div class="progress-bar">
+      <div class="progress-fill" [style.width.%]="uploadProgress"></div>
+    </div>
+    <span class="progress-text">Učitavanje... {{ uploadProgress }}%</span>
+  </div>
+
+  <!-- Upload Error -->
+  <div class="upload-error" *ngIf="uploadError">
+    <i class="fa fa-warning"></i>
+    <span>{{ uploadError }}</span>
+    <button (click)="uploadError = null" class="close-error">×</button>
+  </div>
+
+  <!-- Hidden File Input -->
+  <input 
+    #fileInput 
+    type="file" 
+    accept="image/png,image/jpeg,image/jpg" 
+    (change)="onFileSelected($event)"
+    style="display: none;">
+</div>
+
+<!-- Photo Slider Modal -->
+<div class="photo-slider" *ngIf="isSliderActive" (keydown)="onKeyDown($event)" tabindex="-1">
+  <div class="slider-overlay" (click)="closeSlider()"></div>
+  
+  <div class="slider-content">
+    <!-- Close Button -->
+    <button class="slider-close" (click)="closeSlider()">
+      <i class="fa fa-close"></i>
+    </button>
+
+    <!-- Previous Button -->
+    <button class="slider-nav prev" (click)="prevSlide()" *ngIf="visiblePhotos.length > 1">
+      <i class="fa fa-arrow-left"></i>
+    </button>
+
+    <!-- Photo Display -->
+    <div class="slider-photo-container">
+      <img 
+        [src]="visiblePhotos[currentSlide]?.url" 
+        [alt]="visiblePhotos[currentSlide]?.alt"
+        class="slider-photo">
+      
+      <!-- Photo Info -->
+      <div class="photo-info">
+        <span class="photo-counter">{{ currentSlide + 1 }} / {{ visiblePhotos.length }}</span>
+        <span class="photo-type" *ngIf="visiblePhotos[currentSlide]?.type === 'cover'">Cover Photo</span>
+        <span class="photo-type" *ngIf="visiblePhotos[currentSlide]?.type === 'logo'">Company Logo</span>
+      </div>
+    </div>
+
+    <!-- Next Button -->
+    <button class="slider-nav next" (click)="nextSlide()" *ngIf="visiblePhotos.length > 1">
+      <i class="fa fa-arrow-right"></i>
+    </button>
+  </div>
+
+  <!-- Slider Dots -->
+  <div class="slider-dots" *ngIf="visiblePhotos.length > 1">
+    <button 
+      *ngFor="let photo of visiblePhotos; let i = index"
+      class="slider-dot"
+      [class.active]="i === currentSlide"
+      (click)="goToSlide(i)">
+    </button>
+  </div>
+</div>

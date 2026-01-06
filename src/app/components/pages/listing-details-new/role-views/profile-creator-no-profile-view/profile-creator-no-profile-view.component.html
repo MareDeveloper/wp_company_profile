@@ -1,0 +1,130 @@
+<div class="profile-creator-no-profile-view-container">
+  
+  <!-- Profile Creator Status Notice -->
+  <div class="status-notice">
+    <div class="notice-content">
+      <div class="notice-icon">
+        <i class="flaticon-user-plus"></i>
+      </div>
+      <div class="notice-text">
+        <h4>Kreator profila bez aktivne kompanije</h4>
+        <p>Kreirajte i objavite profil vaše kompanije za pristup svim funkcijama</p>
+      </div>
+      <div class="notice-actions">
+        <button class="create-profile-btn" (click)="onCreateProfileClick()">
+          <i class="flaticon-building"></i>
+          Kreiraj profil
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Company Information (Can see basic info) -->
+  <app-company-info 
+    [company]="company"
+    [showFullInfo]="true"
+    [showAddress]="false"
+    [showMap]="false">
+  </app-company-info>
+
+  <!-- Contact Information (Email, Phone, PIB only) -->
+  <app-contact-display 
+    [company]="company"
+    [currentUser]="currentUser"
+    [showFullContact]="true"
+    [showPIB]="true">
+  </app-contact-display>
+
+  <!-- Gallery (Full access for profile creator) -->
+  <app-gallery-display 
+    [company]="company"
+    [currentUser]="currentUser"
+    [userType]="'profile-creator-no-profile'">
+  </app-gallery-display>
+
+  <!-- Profile Creation Benefits -->
+  <div class="benefits-section">
+    <div class="benefits-content">
+      <h4>Kada kreirate profil kompanije, dobićete pristup:</h4>
+      <div class="benefits-grid">
+        <div class="benefit-item">
+          <div class="benefit-icon">
+            <i class="flaticon-handshake"></i>
+          </div>
+          <div class="benefit-text">
+            <h5>Zahtevi za saradnju</h5>
+            <p>Šaljite i primajte zahteve za saradnju</p>
+          </div>
+        </div>
+        <div class="benefit-item">
+          <div class="benefit-icon">
+            <i class="flaticon-eye"></i>
+          </div>
+          <div class="benefit-text">
+            <h5>Kompletne informacije</h5>
+            <p>Pristup svim informacijama o kompanijama</p>
+          </div>
+        </div>
+        <div class="benefit-item">
+          <div class="benefit-icon">
+            <i class="flaticon-map"></i>
+          </div>
+          <div class="benefit-text">
+            <h5>Adrese i mape</h5>
+            <p>Vidite lokacije svih kompanija</p>
+          </div>
+        </div>
+        <div class="benefit-item">
+          <div class="benefit-icon">
+            <i class="flaticon-image"></i>
+          </div>
+          <div class="benefit-text">
+            <h5>Puna galerija</h5>
+            <p>Pristup kompletnoj galeriji slika</p>
+          </div>
+        </div>
+        <div class="benefit-item">
+          <div class="benefit-icon">
+            <i class="flaticon-phone"></i>
+          </div>
+          <div class="benefit-text">
+            <h5>Direktan kontakt</h5>
+            <p>Kontaktirajte kompanije direktno</p>
+          </div>
+        </div>
+        <div class="benefit-item">
+          <div class="benefit-icon">
+            <i class="flaticon-upload"></i>
+          </div>
+          <div class="benefit-text">
+            <h5>Upload slika</h5>
+            <p>Kreirajte galeriju za vašu kompaniju</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Call to Action -->
+  <div class="main-cta">
+    <div class="main-cta-content">
+      <div class="cta-icon">
+        <i class="flaticon-rocket"></i>
+      </div>
+      <div class="cta-text">
+        <h3>Spreman za sledeći korak?</h3>
+        <p>Kreirajte profil vaše kompanije za potpuno iskustvo platforme</p>
+      </div>
+      <div class="cta-actions">
+        <button class="primary-create-btn" (click)="onCreateProfileClick()">
+          <i class="flaticon-building"></i>
+          Kreiraj profil kompanije
+        </button>
+        <div class="cta-note">
+          <small>Besplatno • 5 minuta setup</small>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>

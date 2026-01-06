@@ -64,6 +64,42 @@ export class CreateProfileComponent implements OnInit {
     this.sortWorkingHours();
   }
 
+  /**
+   * Get the next day in sequence after the given day
+   */
+  getNextDay(currentDay: string): string | null {
+    const currentIndex = this.dayOrder.findIndex(d => d === currentDay);
+    if (currentIndex === -1 || currentIndex === this.dayOrder.length - 1) {
+      return null; // No next day or it's Sunday
+    }
+    return this.dayOrder[currentIndex + 1];
+  }
+
+  /**
+   * Check if we can show "Copy to next day" button
+   */
+  canCopyToNextDay(day: string): boolean {
+    const nextDay = this.getNextDay(day);
+    if (!nextDay) return false;
+    
+    // Check if next day is already added
+    return !this.isDayAdded(nextDay);
+  }
+
+  /**
+   * Copy working hours from current day to next day
+   */
+  copyToNextDay(currentDay: string, hours: string) {
+    const nextDay = this.getNextDay(currentDay);
+    if (nextDay && !this.isDayAdded(nextDay)) {
+      this.workingHours.push({ day: nextDay, hours });
+      this.sortWorkingHours();
+      
+      // Show success notification
+      this.toaser.success(`Vreme kopirano za ${nextDay}`, 'Uspešno');
+    }
+  }
+
   private sortWorkingHours() {
     this.workingHours.sort((a, b) => {
       const aIndex = this.dayOrder.findIndex(d => a.day.trim().toLowerCase() === d.toLowerCase());

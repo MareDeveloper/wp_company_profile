@@ -27,6 +27,7 @@ import { CreateProfileComponent } from './components/pages/create-profile/create
 import { ForgotPasswordComponent } from './components/pages/forgot-password/forgot-password.component';
 import { ResetPasswordComponent } from './components/pages/reset-password/reset-password.component';
 import { ProfileCompleteComponent } from './components/pages/profile-complete/profile-complete.component';
+import { ListingDetailsContainerComponent } from './components/pages/listing-details-new/container/listing-details-container.component';
 import { createProfileGuard } from './auth.guard';
 
 const routes: Routes = [
@@ -50,7 +51,8 @@ const routes: Routes = [
     {path: 'privacy-policy', component: PrivacyPolicyComponent},
     {path: 'coming-soon', component: ComingSoonComponent},
     {path: 'listing', component: ListingComponent},
-    {path: 'listing-details/:id', component: ListingDetailsComponent},
+    {path: 'listing-details-new/:id', component: ListingDetailsContainerComponent}, // NEW VERSION FOR TESTING
+    {path: 'listing-details/:id', component: ListingDetailsComponent}, // OLD VERSION
     {path: 'blog', component: BlogComponent},
     {path: 'blog-details', component: BlogDetailsComponent},
     {path: 'contact', component: ContactComponent},

@@ -1,0 +1,226 @@
+.company-info-widget {
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  margin-bottom: 30px;
+  overflow: hidden;
+}
+
+.company-header {
+  display: flex;
+  align-items: center;
+  padding: 30px;
+  background: linear-gradient(135deg, var(--mainColor) 0%, #eb5e28ab 100%);
+  color: white;
+}
+
+.company-logo {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  overflow: hidden;
+  margin-right: 20px;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.company-basic-info {
+  flex: 1;
+}
+
+.company-name {
+  font-size: 24px;
+  font-weight: 700;
+  margin: 0 0 10px 0;
+  color: white;
+}
+
+.company-status {
+  display: flex;
+  align-items: center;
+}
+
+.status-badge {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+  background: rgba(255,255,255,0.2);
+  color: white;
+
+  &.status-new {
+    background: rgba(76, 175, 80, 0.9);
+  }
+
+  &.status-seeking {
+    background: rgba(255, 193, 7, 0.9);
+  }
+
+  &.status-active {
+    background: rgba(255,255,255,0.2);
+  }
+}
+
+.company-cover {
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.company-description,
+.company-offers,
+.company-buying,
+.company-address,
+.working-hours {
+  padding: 30px;
+  border-bottom: 1px solid #eee;
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  h3 {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--mainColor);
+    margin: 0 0 15px 0;
+  }
+
+  p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #666;
+    margin: 0;
+  }
+}
+
+.blurred-content {
+  filter: blur(2px);
+  opacity: 0.6;
+  user-select: none;
+  position: relative;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.8) 100%);
+    pointer-events: none;
+  }
+}
+
+.address-text {
+  display: flex;
+  align-items: center;
+
+  i {
+    color: var(--mainColor);
+    margin-right: 8px;
+  }
+}
+
+.working-hours-text {
+  white-space: pre-line;
+}
+
+.hours-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hour-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  background: #f8f9fa;
+  border-radius: 6px;
+  font-size: 14px;
+
+  .day {
+    font-weight: 500;
+    color: #333;
+  }
+
+  .time {
+    color: var(--mainColor);
+    font-weight: 500;
+
+    &.closed {
+      color: #999;
+      font-style: italic;
+    }
+  }
+}
+
+.raw-hours {
+  margin-top: 10px;
+}
+
+.no-hours-message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 20px;
+  background: #f8f9fa;
+  border-radius: 8px;
+  text-align: center;
+
+  i {
+    font-size: 32px;
+    color: #ddd;
+    margin-bottom: 12px;
+  }
+
+  p {
+    font-size: 14px;
+    color: #999;
+    margin: 0;
+    font-style: italic;
+  }
+}
+
+// Responsive
+@media (max-width: 768px) {
+  .company-header {
+    flex-direction: column;
+    text-align: center;
+    padding: 20px;
+  }
+
+  .company-logo {
+    margin-right: 0;
+    margin-bottom: 15px;
+  }
+
+  .company-name {
+    font-size: 20px;
+  }
+
+  .company-description,
+  .company-offers,
+  .company-buying,
+  .company-address,
+  .working-hours {
+    padding: 20px;
+  }
+}

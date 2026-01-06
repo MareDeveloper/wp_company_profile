@@ -1,0 +1,202 @@
+<!-- Profile Badge Example -->
+<div class="profile-badge-display" *ngIf="profileFeatures">
+  <div class="badge" [style.background-color]="getProfileBadgeColor()">
+    <i [class]="getProfileIcon()"></i>
+    <span class="profile-name">{{ profileFeatures.profileName }}</span>
+  </div>
+  
+  <div class="profile-features-summary">
+    <span class="feature-item" *ngIf="hasFeature('hasGallery')">
+      <i class="fas fa-images"></i> Galerija ({{ getFeatureValue('maxGalleryPhotos') }} slika)
+    </span>
+    <span class="feature-item" *ngIf="hasFeature('showStatistics')">
+      <i class="fas fa-chart-bar"></i> Statistike
+    </span>
+    <span class="feature-item" *ngIf="hasFeature('hasSEOOptimization')">
+      <i class="fas fa-search"></i> SEO
+    </span>
+    <span class="feature-item" *ngIf="hasFeature('priorityListing')">
+      <i class="fas fa-star"></i> Prioritet
+    </span>
+  </div>
+</div>
+
+<!-- Conditional Components Based on Profile Type -->
+<div class="profile-content">
+  
+  <!-- Gallery Section - Profile Type Aware -->
+  <div class="gallery-section" *ngIf="hasFeature('hasGallery'); else noGallery">
+    <app-gallery-display 
+      [company]="company"
+      [currentUser]="currentUser"
+      [userType]="userType"
+      [maxPhotos]="getFeatureValue('maxGalleryPhotos')"
+      (galleryUpdated)="onGalleryUpdated()">
+    </app-gallery-display>
+  </div>
+  
+  <ng-template #noGallery>
+    <div class="upgrade-notice gallery-upgrade">
+      <div class="notice-icon">
+        <i class="flaticon-image"></i>
+      </div>
+      <div class="notice-content">
+        <h4>Galerija nije dostupna</h4>
+        <p>Nadogradite na Standard profil za pristup galeriji sa do 5 slika</p>
+        <button class="upgrade-btn" routerLink="/pricing">
+          <i class="fas fa-arrow-up"></i> Nadogradi Profil
+        </button>
+      </div>
+    </div>
+  </ng-template>
+  
+  <!-- Social Media - Only for Standard and Premium -->
+  <div class="social-media-section" *ngIf="hasFeature('showSocialMedia')">
+    <h3>Pratite nas</h3>
+    <div class="social-links">
+      <a [href]="company.acf?.facebook" *ngIf="company.acf?.facebook" target="_blank">
+        <i class="fab fa-facebook"></i>
+      </a>
+      <a [href]="company.acf?.twitter" *ngIf="company.acf?.twitter" target="_blank">
+        <i class="fab fa-twitter"></i>
+      </a>
+      <a [href]="company.acf?.instagram" *ngIf="company.acf?.instagram" target="_blank">
+        <i class="fab fa-instagram"></i>
+      </a>
+      <a [href]="company.acf?.linkedin" *ngIf="company.acf?.linkedin" target="_blank">
+        <i class="fab fa-linkedin"></i>
+      </a>
+    </div>
+  </div>
+  
+  <!-- Statistics - Only for Standard and Premium -->
+  <div class="statistics-widget" *ngIf="hasFeature('showStatistics')">
+    <h3>Statistika Profila</h3>
+    <div class="stats-grid">
+      <div class="stat-item">
+        <i class="fas fa-eye"></i>
+        <span class="stat-value">{{ company.meta?.view_count || 0 }}</span>
+        <span class="stat-label">Pregleda</span>
+      </div>
+      <div class="stat-item">
+        <i class="fas fa-envelope"></i>
+        <span class="stat-value">{{ company.meta?.contact_count || 0 }}</span>
+        <span class="stat-label">Poruka</span>
+      </div>
+      <div class="stat-item" *ngIf="hasFeature('hasAnalytics')">
+        <i class="fas fa-chart-line"></i>
+        <span class="stat-value">{{ company.meta?.conversion_rate || 0 }}%</span>
+        <span class="stat-label">Konverzija</span>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Custom Banner - Only for Standard and Premium -->
+  <div class="custom-banner-section" *ngIf="hasFeature('hasCompanyBanner') && company.acf?.banner_image">
+    <div class="company-banner" [style.background-image]="'url(' + company.acf.banner_image + ')'">
+      <div class="banner-overlay" *ngIf="hasFeature('hasCustomColors')" 
+           [style.background-color]="company.acf?.brand_color">
+      </div>
+    </div>
+  </div>
+  
+  <!-- Advanced Analytics - Premium Only -->
+  <div class="analytics-section" *ngIf="hasFeature('hasAnalytics')">
+    <h3>Napredne Analitike</h3>
+    <div class="analytics-dashboard">
+      <div class="chart-container">
+        <!-- Chart component here -->
+        <p>Detaljni izveštaji i grafikon performansi</p>
+      </div>
+      <button class="view-reports-btn">
+        <i class="fas fa-file-chart"></i>
+        Preuzmi Izveštaj
+      </button>
+    </div>
+  </div>
+  
+</div>
+
+<!-- Upgrade Call to Action -->
+<div class="upgrade-cta-section" *ngIf="profileType !== 'premium_profile'">
+  <div class="upgrade-container">
+    <div class="upgrade-header">
+      <i class="flaticon-rocket"></i>
+      <h2>Nadogradite svoj profil</h2>
+      <p>Pristupite dodatnim funkcijama i povećajte vidljivost</p>
+    </div>
+    
+    <div class="upgrade-benefits">
+      <h4>Dobijate pristup:</h4>
+      <ul class="benefits-list">
+        <li *ngFor="let suggestion of getUpgradeSuggestions()">
+          <i class="fas fa-check-circle"></i>
+          <span>{{ suggestion }}</span>
+        </li>
+      </ul>
+    </div>
+    
+    <div class="upgrade-actions">
+      <button class="upgrade-btn primary" routerLink="/pricing">
+        <i class="fas fa-crown"></i>
+        {{ profileType === 'basic_profile' ? 'Nadogradi na Standard' : 'Nadogradi na Premium' }}
+      </button>
+      <a routerLink="/pricing" class="compare-link">
+        Uporedi pakete <i class="fas fa-arrow-right"></i>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- Feature Comparison Table -->
+<div class="features-comparison" *ngIf="profileType === 'basic_profile'">
+  <h3>Uporedite pakete</h3>
+  <table class="comparison-table">
+    <thead>
+      <tr>
+        <th>Funkcionalnost</th>
+        <th>Basic</th>
+        <th>Standard</th>
+        <th>Premium</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Galerija slika</td>
+        <td><i class="fas fa-times text-danger"></i></td>
+        <td><i class="fas fa-check text-success"></i> 5 slika</td>
+        <td><i class="fas fa-check text-success"></i> 15 slika</td>
+      </tr>
+      <tr>
+        <td>Društvene mreže</td>
+        <td><i class="fas fa-times text-danger"></i></td>
+        <td><i class="fas fa-check text-success"></i></td>
+        <td><i class="fas fa-check text-success"></i></td>
+      </tr>
+      <tr>
+        <td>Statistike</td>
+        <td><i class="fas fa-times text-danger"></i></td>
+        <td><i class="fas fa-check text-success"></i> Osnovne</td>
+        <td><i class="fas fa-check text-success"></i> Napredne</td>
+      </tr>
+      <tr>
+        <td>Prilagođeni banner</td>
+        <td><i class="fas fa-times text-danger"></i></td>
+        <td><i class="fas fa-check text-success"></i></td>
+        <td><i class="fas fa-check text-success"></i></td>
+      </tr>
+      <tr>
+        <td>SEO optimizacija</td>
+        <td><i class="fas fa-times text-danger"></i></td>
+        <td><i class="fas fa-check text-success"></i></td>
+        <td><i class="fas fa-check text-success"></i></td>
+      </tr>
+      <tr>
+        <td>Analitika</td>
+        <td><i class="fas fa-times text-danger"></i></td>
+        <td><i class="fas fa-times text-danger"></i></td>
+        <td><i class="fas fa-check text-success"></i></td>
+      </tr>
+    </tbody>
+  </table>
+</div>

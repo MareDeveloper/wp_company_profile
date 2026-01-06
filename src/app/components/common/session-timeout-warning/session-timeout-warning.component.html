@@ -1,0 +1,38 @@
+<div class="session-timeout-warning" *ngIf="showWarning">
+  <div class="warning-overlay"></div>
+  <div class="warning-modal">
+    <div class="warning-header">
+      <i class="flaticon-warning"></i>
+      <h3>Vaša sesija uskoro ističe</h3>
+    </div>
+    
+    <div class="warning-body">
+      <p>Vaša sesija će isteći za:</p>
+      <div class="countdown">
+        <div class="time-unit">
+          <span class="time-value">{{ remainingMinutes }}</span>
+          <span class="time-label">min</span>
+        </div>
+        <span class="time-separator">:</span>
+        <div class="time-unit">
+          <span class="time-value">{{ remainingSeconds < 10 ? '0' + remainingSeconds : remainingSeconds }}</span>
+          <span class="time-label">sek</span>
+        </div>
+      </div>
+      <p class="warning-message">
+        Kliknite na "Nastavi sesiju" da biste ostali ulogovani, ili "Odjavi se" da biste se odmah odjavili.
+      </p>
+    </div>
+    
+    <div class="warning-actions">
+      <button class="btn-continue" (click)="extendSession()">
+        <i class="flaticon-refresh"></i>
+        Nastavi sesiju
+      </button>
+      <button class="btn-logout" (click)="logout()">
+        <i class="flaticon-logout"></i>
+        Odjavi se
+      </button>
+    </div>
+  </div>
+</div>

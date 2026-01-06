@@ -1,0 +1,76 @@
+<div class="guest-view-container">
+  
+  <!-- Guest Access Notice -->
+  <div class="guest-notice">
+    <div class="notice-content">
+      <div class="notice-icon">
+        <i class="flaticon-user"></i>
+      </div>
+      <div class="notice-text">
+        <h4>Pretražujete kao gost</h4>
+        <p>Registrujte se za pristup kompletnim informacijama o kompanijama</p>
+      </div>
+      <div class="notice-actions">
+        <button class="login-btn" (click)="onLoginClick()">
+          <i class="flaticon-login"></i>
+          Uloguj se
+        </button>
+        <button class="register-btn" (click)="onRegisterClick()">
+          <i class="flaticon-user-plus"></i>
+          Registruj se
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Company Information (Limited) -->
+  <app-company-info 
+    [company]="company"
+    [showFullInfo]="false"
+    [showAddress]="false"
+    [showMap]="false">
+  </app-company-info>
+
+  <!-- Contact Information (Blurred) -->
+  <app-contact-display 
+    [company]="company"
+    [showFullContact]="false"
+    [showPIB]="false">
+  </app-contact-display>
+
+  <!-- Gallery (Limited to 2 photos for guests) -->
+  <app-gallery-display 
+    [company]="company"
+    [currentUser]="currentUser"
+    [userType]="'guest'">
+  </app-gallery-display>
+
+  <!-- Call to Action -->
+  <div class="cta-section">
+    <div class="cta-content">
+      <div class="cta-icon">
+        <i class="flaticon-star"></i>
+      </div>
+      <div class="cta-text">
+        <h3>Želite više informacija?</h3>
+        <p>Registrujte se besplatno i pristupite:</p>
+        <ul class="benefits-list">
+          <li><i class="flaticon-check"></i> Kompletnim kontakt informacijama</li>
+          <li><i class="flaticon-check"></i> Punoj galeriji slika</li>
+          <li><i class="flaticon-check"></i> Adresi i lokaciji na mapi</li>
+          <li><i class="flaticon-check"></i> Mogućnosti direktnog kontakta</li>
+        </ul>
+      </div>
+      <div class="cta-actions">
+        <button class="primary-cta-btn" (click)="onRegisterClick()">
+          <i class="flaticon-user-plus"></i>
+          Besplatna registracija
+        </button>
+        <button class="secondary-cta-btn" (click)="onLoginClick()">
+          Već imate nalog?
+        </button>
+      </div>
+    </div>
+  </div>
+
+</div>

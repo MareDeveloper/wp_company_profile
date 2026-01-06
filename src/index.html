@@ -11,5 +11,77 @@
     </head>
     <body>
         <app-root></app-root>
+        
+        <!-- Content Protection Script -->
+        <script>
+            // Basic protection immediately on page load
+            (function() {
+                'use strict';
+                
+                // Check if we're in development mode
+                var isDevelopment = window.location.href.includes('localhost:4200') || 
+                                   window.location.href.includes('127.0.0.1:4200') ||
+                                   window.location.href.includes('localhost:4201') ||
+                                   window.location.href.includes('127.0.0.1:4201');
+                
+                if (isDevelopment) {
+                    console.log('🚀 Development mode detected - HTML content protection disabled');
+                    
+                    // Add visual indicator for development mode
+                    var indicator = document.createElement('div');
+                    indicator.style.cssText = 'position:fixed;top:10px;right:10px;background:#28a745;color:white;padding:5px 10px;border-radius:3px;z-index:10000;font-family:Arial,sans-serif;font-size:12px;font-weight:bold;opacity:0.8;';
+                    indicator.textContent = '🚀 DEV MODE - No Protection';
+                    document.body.appendChild(indicator);
+                    
+                    setTimeout(function() {
+                        if (indicator.parentNode) {
+                            indicator.parentNode.removeChild(indicator);
+                        }
+                    }, 5000);
+                    
+                    return; // Exit early if in development
+                }
+                
+                // Add CSS class for protection styles
+                document.body.classList.add('content-protected');
+                
+                // Disable drag and drop
+                document.addEventListener('dragstart', function(e) {
+                    e.preventDefault();
+                    return false;
+                });
+                
+                // Disable text selection immediately
+                document.addEventListener('selectstart', function(e) {
+                    e.preventDefault();
+                    return false;
+                });
+                
+                // Console warning
+                console.log('%c🛑 STOP! This is a protected website.', 'color: red; font-size: 30px; font-weight: bold;');
+                console.log('%cUnauthorized access attempts are monitored and logged.', 'color: orange; font-size: 16px;');
+                
+                // Clear console periodically
+                setInterval(function() {
+                    console.clear();
+                    console.log('%c🛑 Content Protected', 'color: red; font-size: 20px; font-weight: bold;');
+                }, 3000);
+                
+                // Disable iframe embedding
+                if (window.top !== window.self) {
+                    window.top.location = window.self.location;
+                }
+                
+                // Additional key blocking
+                document.addEventListener('keydown', function(e) {
+                    if (e.keyCode === 123 || // F12
+                        (e.ctrlKey && e.shiftKey && (e.keyCode === 73 || e.keyCode === 74)) || // Dev tools
+                        (e.ctrlKey && (e.keyCode === 85 || e.keyCode === 83))) { // View source, Save
+                        e.preventDefault();
+                        return false;
+                    }
+                });
+            })();
+        </script>
     </body>
 </html>

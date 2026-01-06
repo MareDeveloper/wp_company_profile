@@ -1,0 +1,125 @@
+<div class="physical-person-view-container">
+  
+  <!-- Physical Person Status Notice -->
+  <div class="status-notice">
+    <div class="notice-content">
+      <div class="notice-icon">
+        <i class="fa fa-user"></i>
+      </div>
+      <div class="notice-text">
+        <h4>Profil gledate kao Fizičko lice</h4>
+        <p>Možete pregledati osnovne informacije poput imena i email adrese kompanije. Dok su informacije poput adrese, broja telefona i PIB-a nedostupne.</p>
+      </div>
+      <div class="notice-actions">
+        <button class="upgrade-btn" (click)="onCreateCompanyClick()">
+          <i class="fa fa-building"></i>
+          Kreiraj kompaniju
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Company Information (Basic Info + Working Hours) -->
+  <app-company-info 
+    [company]="company"
+    [showFullInfo]="false"
+    [showAddress]="false"
+    [showMap]="false">
+  </app-company-info>
+
+  <!-- Contact Information (Phone only - email hidden) -->
+  <app-contact-display 
+    [company]="company"
+    [currentUser]="currentUser"
+    [showFullContact]="false"
+    [showPIB]="false"
+    [showEmail]="false">
+  </app-contact-display>
+
+  <!-- Gallery (Full access for physical person) -->
+  <app-gallery-display 
+    [company]="company"
+    [currentUser]="currentUser"
+    [userType]="'physical-person'">
+  </app-gallery-display>
+
+  <!-- Limitations Info -->
+  <div class="limitations-info">
+    <div class="limitations-content">
+      <h4>Ograničenja za fizička lica</h4>
+      <div class="limitations-grid">
+        <div class="limitation-item">
+          <div class="limitation-icon">
+            <i class="fa fa-envelope"></i>
+          </div>
+          <div class="limitation-text">
+            <h5>Email</h5>
+            <p>Email adresa kompanije nije dostupna</p>
+          </div>
+        </div>
+        <div class="limitation-item">
+          <div class="limitation-icon">
+            <i class="fa fa-eye-slash"></i>
+          </div>
+          <div class="limitation-text">
+            <h5>Adresa</h5>
+            <p>Adresa kompanije nije dostupna</p>
+          </div>
+        </div>
+        <div class="limitation-item">
+          <div class="limitation-icon">
+            <i class="fa fa-map"></i>
+          </div>
+          <div class="limitation-text">
+            <h5>Mapa</h5>
+            <p>Lokacija na mapi nije dostupna</p>
+          </div>
+        </div>
+        <div class="limitation-item">
+          <div class="limitation-icon">
+            <i class="fa fa-handshake"></i>
+          </div>
+          <div class="limitation-text">
+            <h5>Saradnja</h5>
+            <p>Ne možete slati zahteve za saradnju</p>
+          </div>
+        </div>
+        <div class="limitation-item">
+          <div class="limitation-icon">
+            <i class="fa fa-images"></i>
+          </div>
+          <div class="limitation-text">
+            <h5>Galerija</h5>
+            <p>Ograničeno na 2 slike</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Upgrade Call to Action -->
+  <div class="upgrade-cta">
+    <div class="upgrade-cta-content">
+      <div class="upgrade-icon">
+        <i class="fa fa-rocket"></i>
+      </div>
+      <div class="upgrade-text">
+        <h3>Želite punu funkcionalnost?</h3>
+        <p>Kreirajte profil vaše kompanije i pristupite svim mogućnostima:</p>
+        <ul class="upgrade-benefits">
+          <li><i class="fa fa-check"></i> Slanje zahteva za saradnju</li>
+          <li><i class="fa fa-check"></i> Pristup kompletnim informacijama</li>
+          <li><i class="fa fa-check"></i> Kreiranje i upravljanje galerijom</li>
+          <li><i class="fa fa-check"></i> Direktan kontakt sa kompanijama</li>
+        </ul>
+      </div>
+      <div class="upgrade-actions">
+        <button class="create-company-btn" (click)="onCreateCompanyClick()">
+          <i class="fa fa-building"></i>
+          Kreiraj profil kompanije
+        </button>
+      </div>
+    </div>
+  </div>
+
+</div>

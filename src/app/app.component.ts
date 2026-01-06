@@ -3,6 +3,7 @@ import { Router, NavigationStart, NavigationCancel, NavigationEnd } from '@angul
 import { Location, LocationStrategy, PathLocationStrategy } from '@angular/common';
 import { filter } from 'rxjs/operators';
 import { AuthService } from './auth.service';
+import { ContentProtectionService } from './services/content-protection.service';
 declare let $: any;
 
 @Component({
@@ -20,21 +21,36 @@ export class AppComponent implements OnInit {
     location: any;
     routerSubscription: any;
 
-    constructor(private router: Router, private authService: AuthService) {
+    constructor(
+        private router: Router, 
+        private authService: AuthService,
+        private contentProtectionService: ContentProtectionService
+    ) {
+        // Content protection service initializes automatically via its constructor
     }
 
     ngOnInit(){
         this.recallJsFuntions();
+        
+        // Check session validity on app initialization
+        this.authService.validateSession();
 
+        // Check token expiration periodically (every minute)
         setInterval(() => {
-            const token = localStorage.getItem('jwt_token') || sessionStorage.getItem('jwt_token');
-            if (token && this.authService.isTokenExpired(token)) {
-                this.authService.logout();
-                if (window['toastr']) {
-                  window['toastr'].error('Vaša sesija je istekla. Molimo prijavite se ponovo.', 'Sesija istekla');
-                }
+            this.authService.validateSession();
+        }, 60000);
+        
+        // Check session when window gains focus (user returns to tab)
+        window.addEventListener('focus', () => {
+            this.authService.validateSession();
+        });
+        
+        // Check session when page becomes visible (mobile/desktop)
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'visible') {
+                this.authService.validateSession();
             }
-        }, 60000); // proverava svake 1 min
+        });
     }
 
     recallJsFuntions() {

@@ -1,0 +1,90 @@
+<div class="contact-widget" *ngIf="company">
+  <div class="widget-header">
+    <h3>Kontakt informacije</h3>
+  </div>
+  
+  <div class="contact-list">
+    <!-- Email (always visible for all logged-in users, blurred for guests) -->
+    <div class="contact-item" *ngIf="getAcfValue('company_email')">
+      <div class="contact-icon">
+        <i class="fa fa-envelope"></i>
+      </div>
+      <div class="contact-details">
+        <span class="contact-label">Email</span>
+        <span class="contact-value" *ngIf="!blurAll">
+          <a [href]="'mailto:' + getAcfValue('company_email')">{{ getAcfValue('company_email') }}</a>
+        </span>
+        <span class="contact-value blurred" *ngIf="blurAll">
+          {{ getBlurredEmail(getAcfValue('company_email')) }}
+        </span>
+      </div>
+    </div>
+
+    <!-- Phone (blurred for physical-person and guest) -->
+    <div class="contact-item" *ngIf="getAcfValue('company_phone')">
+      <div class="contact-icon">
+        <i class="fa fa-phone"></i>
+      </div>
+      <div class="contact-details">
+        <span class="contact-label">Telefon</span>
+        <span class="contact-value" *ngIf="!showPhoneBlurred && !blurAll">
+          <a [href]="'tel:' + getAcfValue('company_phone')">{{ getAcfValue('company_phone') }}</a>
+        </span>
+        <span class="contact-value blurred" *ngIf="showPhoneBlurred || blurAll">
+          {{ getBlurredPhone(getAcfValue('company_phone')) }}
+        </span>
+      </div>
+    </div>
+
+    <!-- PIB (blurred for physical-person and guest) -->
+    <div class="contact-item" *ngIf="getAcfValue('company_pib')">
+      <div class="contact-icon">
+        <i class="fa fa-id-card"></i>
+      </div>
+      <div class="contact-details">
+        <span class="contact-label">PIB</span>
+        <span class="contact-value" *ngIf="showFullContact && !blurAll">
+          {{ getAcfValue('company_pib') }}
+        </span>
+        <span class="contact-value blurred" *ngIf="!showFullContact || blurAll">
+          {{ getBlurredPIB(getAcfValue('company_pib')) }}
+        </span>
+      </div>
+    </div>
+
+    <!-- City (always visible, blurred for guest) -->
+    <div class="contact-item" *ngIf="getAcfValue('company_city')">
+      <div class="contact-icon">
+        <i class="fa fa-map-marker-alt"></i>
+      </div>
+      <div class="contact-details">
+        <span class="contact-label">Grad</span>
+        <span class="contact-value" *ngIf="!blurAll">{{ getAcfValue('company_city') }}</span>
+        <span class="contact-value blurred" *ngIf="blurAll">{{ getBlurredCity(getAcfValue('company_city')) }}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Access Restriction Notice -->
+  <!-- Notice for Guests (blurAll = true) -->
+  <div class="access-notice guest-notice" *ngIf="blurAll">
+    <div class="notice-content">
+      <i class="fa fa-lock"></i>
+      <div class="notice-text">
+        <p>Registrujte se da biste videli kompletne kontakt informacije</p>
+      </div>
+      <a routerLink="/login-register" class="register-btn">
+        <i class="fa fa-user-plus"></i>
+        Registruj se
+      </a>
+    </div>
+  </div>
+  
+  <!-- Notice for Physical Person (showPhoneBlurred = true, blurAll = false) -->
+  <div class="access-notice" *ngIf="showPhoneBlurred && !blurAll">
+    <div class="notice-content">
+      <i class="fa fa-lock"></i>
+      <p>Telefon i PIB dostupni nakon kreiranja profila kompanije</p>
+    </div>
+  </div>
+</div>

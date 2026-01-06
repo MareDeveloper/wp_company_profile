@@ -26,9 +26,9 @@
                         <!-- <li class="nav-item"><a routerLink="/about" class="nav-link" routerLinkActive="active"[routerLinkActiveOptions]="{exact: true}">About</a></li>
                           -->
                         <li class="nav-item"><a routerLink="/about" class="nav-link" routerLinkActive="active"[routerLinkActiveOptions]="{exact: true}">O Nama</a></li>
-                        <li class="nav-item"><a routerLink="/pricing" class="nav-link" routerLinkActive="active"[routerLinkActiveOptions]="{exact: true}">Ponuda</a></li>
+                        <li class="nav-item"><a routerLink="/pricing" class="nav-link" routerLinkActive="active"[routerLinkActiveOptions]="{exact: true}">Usluge</a></li>
                         <!-- <li class="nav-item"><a routerLink="/category" class="nav-link" routerLinkActive="active"[routerLinkActiveOptions]="{exact: true}">Kategorije</a></li> -->
-                        <li class="nav-item"><a routerLink="/listing" class="nav-link" routerLinkActive="active"[routerLinkActiveOptions]="{exact: true}">Listing</a></li>
+                        <li class="nav-item"><a routerLink="/listing" class="nav-link" routerLinkActive="active"[routerLinkActiveOptions]="{exact: true}">Lista Kompanija</a></li>
 
                         <!-- <li class="nav-item">
                             <a href="javascript:void(0)" class="nav-link">Pages <i class='bx bx-plus'></i></a>
@@ -90,7 +90,7 @@
                             </ul>
                         </li> -->
 
-                        <li class="nav-item"><a routerLink="/contact" class="nav-link">Contact</a></li>
+                        <li class="nav-item"><a routerLink="/contact" class="nav-link">Kontakt</a></li>
                     </ul>
 
                     <div class="side-nav d-in-line align-items-center">
@@ -101,8 +101,41 @@
                         </div> -->
 
                         <div class="side-item">
-                            <div class="nav-add-btn">
-                                <a (click)="onCreateProfileClick()" routerLink="/create-profile" class="default-btn border-radius">Profil <i class='bx bx-plus'></i></a>
+                            <div class="nav-add-btn" *ngIf="!loading">
+                                <!-- For unregistered users: Show "Create Profile" as call-to-action -->
+                                <a *ngIf="!(isLoggedIn$ | async)" 
+                                   (click)="onCreateProfileClick()" 
+                                   class="default-btn border-radius" 
+                                   style="cursor: pointer;">
+                                    Profil 
+                                    <i class='bx bx-plus'></i>
+                                </a>
+                                
+                                <!-- For registered users without profile: Show "Create Profile" -->
+                                <a *ngIf="(isLoggedIn$ | async) && !hasProfile" 
+                                   (click)="onCreateProfileClick()" 
+                                   class="default-btn border-radius" 
+                                   style="cursor: pointer;">
+                                    Profil 
+                                    <i class='bx bx-plus'></i>
+                                </a>
+                                
+                                <!-- For registered users with profile: Show "Your Profile" -->
+                                <a *ngIf="(isLoggedIn$ | async) && hasProfile" 
+                                   (click)="onViewProfileClick()" 
+                                   class="default-btn border-radius profile-btn" 
+                                   style="cursor: pointer;">
+                                    Vaš profil
+                                    <i class='bx bx-user'></i>
+                                </a>
+                            </div>
+                            
+                            <!-- Loading state (only for logged-in users) -->
+                            <div class="nav-add-btn" *ngIf="loading && (isLoggedIn$ | async)">
+                                <a class="default-btn border-radius" style="cursor: default; opacity: 0.7;">
+                                    Učitava...
+                                    <i class='bx bx-loader-alt bx-spin'></i>
+                                </a>
                             </div>
                         </div>
 

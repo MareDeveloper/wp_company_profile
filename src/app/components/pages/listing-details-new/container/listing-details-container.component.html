@@ -1,0 +1,391 @@
+<!-- Main Content with Original Template Structure -->
+<div class="listing-details-container" *ngIf="!loading">
+  
+  <!-- Navbar -->
+  <app-navbar-style-one></app-navbar-style-one>
+
+  <!-- Inner Banner -->
+  <div class="inner-banner inner-bg2" 
+       [style.background-image]="company?.acf?.cover_image?.url ? 'url(' + company.acf.cover_image.url + ')' : null"
+       [ngClass]="{'has-custom-bg': company?.acf?.cover_image}">
+      <div class="container">
+          <div class="inner-content">
+              <div class="row align-items-center">
+                  <div class="col-lg-8">
+                      <div class="inner-banner-text">
+                          <h3>{{company?.acf?.company_name}}</h3>
+                          <ul>
+                              <!-- Address Section - Role Based Access -->
+                              <!-- GUEST: No address -->
+                              <!-- PHYSICAL_PERSON: City only -->
+                              <!-- PROFILE_CREATOR_NO_PROFILE: City only -->
+                              <!-- PROFILE_CREATOR_WITH_PROFILE: Full address -->
+                              <!-- COMPANY_OWNER: Full address -->
+                              
+                              <!-- Full Address - For users with profile -->
+                              <li *ngIf="userType === 'profile-creator-with-profile' || userType === 'company-owner'" class="contact-item">
+                                  <i class="fas fa-location-arrow"></i>{{company?.acf?.company_address}}
+                              </li>
+                              
+                              <!-- City Only - For physical persons and profile creators without profile -->
+                              <li *ngIf="userType === 'physical-person' || userType === 'profile-creator-no-profile'" class="contact-item city-only">
+                                  <i class="fas fa-map-marker-alt"></i>
+                                  <span>{{company?.acf?.company_city}}</span>
+                                  <small class="location-note" *ngIf="userType === 'profile-creator-no-profile'">
+                                      <a routerLink="/create-profile" class="upgrade-link">
+                                          Kreirajte profil za punu adresu <i class="fas fa-arrow-right"></i>
+                                      </a>
+                                  </small>
+                              </li>
+                              
+                              <!-- Email Section -->
+                              <!-- Full Email - For users with profile -->
+                              <li *ngIf="userType === 'profile-creator-with-profile' || userType === 'company-owner'" class="contact-item">
+                                  <i class="fas fa-envelope"></i> 
+                                  <a [href]="'mailto:' + company?.acf?.company_email" *ngIf="company?.acf?.company_email">
+                                      {{company?.acf?.company_email}}
+                                  </a>
+                              </li>
+                              
+                              <!-- Full Email - For physical persons -->
+                              <li *ngIf="userType === 'physical-person'" class="contact-item">
+                                  <i class="fas fa-envelope"></i> 
+                                  <a [href]="'mailto:' + company?.acf?.company_email" *ngIf="company?.acf?.company_email">
+                                      {{company?.acf?.company_email}}
+                                  </a>
+                              </li>
+                              
+                              <!-- Full Email - For profile creators no profile -->
+                              <li *ngIf="userType === 'profile-creator-no-profile'" class="contact-item">
+                                  <i class="fas fa-envelope"></i> 
+                                  <a [href]="'mailto:' + company?.acf?.company_email" *ngIf="company?.acf?.company_email">
+                                      {{company?.acf?.company_email}}
+                                  </a>
+                              </li>
+                              
+                              <!-- PIB Section -->
+                              <!-- Full PIB - For logged in users (except guests and physical-person) -->
+                              <li *ngIf="userType !== 'guest' && userType !== 'physical-person'" class="contact-item pib-item">
+                                  <i class="fas fa-file-alt"></i> 
+                                  <span class="pib-label">PIB:</span>
+                                  <span class="pib-value">{{company?.acf?.company_pib}}</span>
+                              </li>
+                              
+                              <!-- Hidden Contact Info for Anonymous Users -->
+                              <li *ngIf="userType === 'guest'" class="hidden-contact-item">
+                                  <i class="fas fa-lock"></i>
+                                  <span class="hidden-text">Kontakt informacije dostupne nakon registracije</span>
+                                  <a routerLink="/login-register" class="register-link">Registruj se</a>
+                              </li>
+                          </ul>
+                      </div>
+                  </div>
+
+                    <div class="col-lg-4" *ngIf="userType !== 'profile-creator-with-profile' && userType !== 'company-owner'">
+                        <!-- User Status Info -->
+                      <div class="user-status-info">
+                          <div class="status-content">
+                              <span *ngIf="userType === 'guest'">Pretražujete kao gost</span>
+                              <span *ngIf="userType === 'physical-person'">Profil gledate kao Fizičko lice</span>
+                              <span *ngIf="userType === 'profile-creator-no-profile'">Jos uvek niste kreirali profil</span>
+                              
+                              <!-- Action buttons based on user type -->
+                              <div class="status-actions" *ngIf="userType === 'guest'">
+                                  <a routerLink="/login-register" class="btn-login">Uloguj se</a>
+                                  <a routerLink="/login-register" class="btn-register">Registruj se</a>
+                              </div>
+                              
+                              <div class="status-actions" *ngIf="userType === 'profile-creator-no-profile'">
+                                  <a routerLink="/create-profile" class="btn-create-profile">Kreiraj kompaniju</a>
+                              </div>
+
+                              <div class="status-actions" *ngIf="userType === 'physical-person'">
+                                  <a routerLink="/create-profile" class="btn-create-profile">Unapredi svoj nalog u poslovni</a>
+                              </div>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+          </div>
+          
+          <div class="banner-list">
+              <div class="row align-items-center">
+                  <div class="col-lg-6 col-md-7">
+                      <ul class="list">
+                          <li><a routerLink="/">Početna</a></li>
+                          <li><i class='bx bx-chevron-right'></i></li>
+                          <li class="active">{{company?.acf?.company_name || 'Naziv kompanije nije dostupan'}}</li>
+                      </ul>
+                  </div>
+                  <div class="col-lg-6 col-md-5">
+                      <ul class="social-link">
+                          <li><a href="#" target="_blank"><i class='bx bxl-facebook'></i></a></li> 
+                          <li><a href="#" target="_blank"><i class='bx bxl-twitter'></i></a></li> 
+                          <li><a href="#" target="_blank"><i class='bx bxl-instagram'></i></a></li> 
+                          <li><a href="#" target="_blank"><i class='bx bxl-pinterest-alt'></i></a></li> 
+                          <li><a href="#" target="_blank"><i class='bx bxl-youtube'></i></a></li> 
+                      </ul>
+                  </div>
+              </div>
+          </div>
+      </div>
+  </div>
+
+  <!-- Physical Person Status Notice -->
+  <div class="physical-person-notice" *ngIf="userType === 'physical-person'">
+    <div class="container">
+      <div class="notice-content">
+        <div class="notice-icon">
+          <i class="fa fa-user"></i>
+        </div>
+        <div class="notice-text">
+          <h4>Profil gledate kao Fizičko lice</h4>
+          <p>Možete pregledati osnovne informacije poput imena kompanije i email adrese. Dok su informacije poput telefona, adresa firme i PIB-a nedostupne.</p>
+        </div>
+        <div class="notice-actions">
+          <button class="upgrade-btn" routerLink="/create-profile">
+            <i class="fa fa-building"></i>
+            Unapredi svoj nalog u poslovni
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content Area -->
+  <!-- Using Original Template Structure with New Role Logic -->
+  
+  <div class="listing-details-area pt-100 pb-70">
+      <div class="container">
+          <div class="row">
+              <div class="col-lg-8">
+                  <div class="listing-details-wrap">
+                      <!-- Company Info with Role-Based Access -->
+                      <app-company-info 
+                          [company]="company"
+                          [showFullInfo]="true"
+                          [blurOffersAndBuying]="userType === 'physical-person' || userType === 'guest'"
+                          [showAddress]="userType === 'profile-creator-with-profile' || userType === 'company-owner'"
+                          [showMap]="userType === 'profile-creator-with-profile' || userType === 'company-owner'">
+                      </app-company-info>
+                      
+                      <!-- Gallery with Role-Based Access -->
+                      <app-gallery-display 
+                          [company]="company"
+                          [currentUser]="currentUser"
+                          [userType]="userType"
+                          [profileFeatures]="profileFeatures"
+                          (galleryUpdated)="onGalleryUpdated()">
+                      </app-gallery-display>
+                  </div>
+              </div>
+              
+              <div class="col-lg-4">
+                  <div class="listing-right-sidebar">
+                      <!-- Contact Display with Role-Based Access -->
+                      <app-contact-display 
+                          [company]="company"
+                          [currentUser]="currentUser"
+                          [showFullContact]="userType !== 'guest' && userType !== 'physical-person'"
+                          [showPIB]="userType !== 'guest' && userType !== 'physical-person'"
+                          [showEmail]="true"
+                          [showPhoneBlurred]="userType === 'physical-person'"
+                          [blurAll]="userType === 'guest'"
+                          [profileFeatures]="profileFeatures">
+                      </app-contact-display>
+                      
+                      <!-- Contact Form Section (ONLY for profile-creator-with-profile) -->
+                      <!-- Hidden for: guest, physical-person, profile-creator-no-profile, company-owner -->
+                      <div class="listing-widget contact-form-widget" *ngIf="userType === 'profile-creator-with-profile'">
+                          <h3>Kontaktiraj Firmu</h3>
+                          <form (ngSubmit)="sendContactMessage()" #contactFormRef="ngForm" class="listing-booking-form">
+                              <div class="row">
+                                  <div class="col-12">
+                                      <div class="form-group">
+                                          <i class='bx bx-user'></i>
+                                          <input 
+                                              type="text" 
+                                              name="sender_name" 
+                                              class="form-control" 
+                                              [(ngModel)]="contactForm.sender_name"
+                                              placeholder="Vaše Ime*"
+                                              [class.is-invalid]="contactFormErrors.sender_name"
+                                              required>
+                                          <div class="invalid-feedback" *ngIf="contactFormErrors.sender_name">
+                                              {{contactFormErrors.sender_name}}
+                                          </div>
+                                      </div>
+                                  </div>
+
+                                  <div class="col-12">
+                                      <div class="form-group">
+                                          <i class='flaticon-email-2'></i>
+                                          <input 
+                                              type="email" 
+                                              name="sender_email" 
+                                              class="form-control" 
+                                              [(ngModel)]="contactForm.sender_email"
+                                              placeholder="E-mail*"
+                                              [class.is-invalid]="contactFormErrors.sender_email"
+                                              required>
+                                          <div class="invalid-feedback" *ngIf="contactFormErrors.sender_email">
+                                              {{contactFormErrors.sender_email}}
+                                          </div>
+                                      </div>
+                                  </div>
+
+                                  <div class="col-12">
+                                      <div class="form-group">
+                                          <i class='bx bx-phone'></i>
+                                          <input 
+                                              type="tel" 
+                                              name="sender_phone" 
+                                              class="form-control" 
+                                              [(ngModel)]="contactForm.sender_phone"
+                                              placeholder="Vaš Telefon*"
+                                              [class.is-invalid]="contactFormErrors.sender_phone"
+                                              required>
+                                          <div class="invalid-feedback" *ngIf="contactFormErrors.sender_phone">
+                                              {{contactFormErrors.sender_phone}}
+                                          </div>
+                                      </div>
+                                  </div>
+
+                                  <div class="col-12">
+                                      <div class="form-group">
+                                          <i class='bx bx-calendar'></i>
+                                          <input 
+                                              type="date" 
+                                              name="contact_date" 
+                                              class="form-control" 
+                                              [(ngModel)]="contactForm.contact_date"
+                                              placeholder="Datum kontakta*"
+                                              [class.is-invalid]="contactFormErrors.contact_date"
+                                              required>
+                                          <div class="invalid-feedback" *ngIf="contactFormErrors.contact_date">
+                                              {{contactFormErrors.contact_date}}
+                                          </div>
+                                      </div>
+                                  </div>
+
+                                  <div class="col-12">
+                                      <div class="form-group">
+                                          <i class='bx bx-envelope'></i>
+                                          <textarea 
+                                              name="message" 
+                                              class="form-control" 
+                                              [(ngModel)]="contactForm.message"
+                                              placeholder="Vaša Poruka"
+                                              rows="4"
+                                              [class.is-invalid]="contactFormErrors.message">
+                                          </textarea>
+                                          <div class="invalid-feedback" *ngIf="contactFormErrors.message">
+                                              {{contactFormErrors.message}}
+                                          </div>
+                                      </div>
+                                  </div>
+
+                                  <div class="col-12">
+                                      <button type="submit" class="default-btn" [disabled]="contactFormSubmitting">
+                                          <i class='bx bx-send' *ngIf="!contactFormSubmitting"></i>
+                                          <i class='bx bx-loader-alt bx-spin' *ngIf="contactFormSubmitting"></i>
+                                          {{contactFormSubmitting ? 'Šalje se...' : 'Pošalji Poruku'}}
+                                      </button>
+                                  </div>
+                              </div>
+                          </form>
+                      </div>
+                      
+                      <!-- Action Buttons Section -->
+                      <div class="listing-widget listing-actions">
+                          <!-- Guest Actions -->
+                          <div *ngIf="userType === 'guest'" class="guest-actions">
+                              <h3>Pristupite svim funkcijama</h3>
+                              <div class="action-buttons">
+                                  <a routerLink="/login-register" class="default-btn">
+                                      <i class="fas fa-user-plus"></i>
+                                      Registruj se besplatno
+                                  </a>
+                                  <a routerLink="/login-register" class="default-btn btn-two">
+                                      <i class="fas fa-sign-in-alt"></i>
+                                      Uloguj se
+                                  </a>
+                              </div>
+                          </div>
+                          
+                          <!-- Physical Person Actions -->
+                          <div *ngIf="userType === 'physical-person'" class="physical-person-actions">
+                              <h3>Ograničena funkcionalnost</h3>
+                              <p>Kao fizičko lice možete pregledati informacije, ali ne možete slati zahteve za saradnju.</p>
+                              <div class="action-buttons">
+                                  <a routerLink="/create-profile" class="default-btn">
+                                      <i class="fas fa-building"></i>
+                                      Kreiraj kompaniju
+                                  </a>
+                              </div>
+                          </div>
+                          
+                          <!-- Profile Creator No Profile Actions -->
+                          <div *ngIf="userType === 'profile-creator-no-profile'" class="no-profile-actions">
+                              <h3>Kreirajte profil kompanije</h3>
+                              <p>Završite setup vašeg naloga kreiranjem profila kompanije.</p>
+                              <div class="action-buttons">
+                                  <a routerLink="/create-profile" class="default-btn">
+                                      <i class="fas fa-plus-circle"></i>
+                                      Kreiraj profil
+                                  </a>
+                              </div>
+                          </div>
+                          
+                          <!-- Profile Creator With Profile Actions -->
+                          <div *ngIf="userType === 'profile-creator-with-profile'" class="with-profile-actions">
+                              <h3>Poslovne opcije</h3>
+                              <div class="action-buttons">
+                                  <button class="default-btn cooperation-btn" (click)="sendCooperationRequest()">
+                                      <i class="fas fa-handshake"></i>
+                                      Pošalji zahtev za saradnju
+                                  </button>
+                                  <button class="default-btn btn-two contact-btn" (click)="openDirectContact()">
+                                      <i class="fas fa-envelope"></i>
+                                      Direktan kontakt
+                                  </button>
+                              </div>
+                          </div>
+                          
+                          <!-- Company Owner Actions -->
+                          <div *ngIf="userType === 'company-owner'" class="owner-actions">
+                              <h3>Upravljaj profilom</h3>
+                              <div class="action-buttons">
+                                  <a routerLink="/create-profile" class="default-btn">
+                                      <i class="fas fa-edit"></i>
+                                      Uredi profil
+                                  </a>
+                                  <button class="default-btn btn-two stats-btn">
+                                      <i class="fas fa-chart-bar"></i>
+                                      Statistike
+                                  </button>
+                              </div>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+          </div>
+      </div>
+  </div>
+
+  <!-- Footer -->
+  <app-footer-style-one></app-footer-style-one>
+
+</div>
+
+<!-- Loading State -->
+<div class="loading-container" *ngIf="loading">
+  <div class="spinner"></div>
+  <p>Učitavanje podataka o kompaniji...</p>
+</div>
+
+<!-- User Profile Checking State -->
+<div class="checking-profile" *ngIf="checkingUserProfile">
+  <div class="spinner"></div>
+  <p>Proverava se status korisničkog profila...</p>
+</div>

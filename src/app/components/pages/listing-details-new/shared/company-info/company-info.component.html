@@ -1,0 +1,71 @@
+<div class="company-info-widget" *ngIf="company">
+  <!-- Company Header -->
+  <div class="company-header">
+    <div class="company-logo" *ngIf="company.acf?.company_logo?.url">
+      <img [src]="company.acf.company_logo.url" [alt]="getAcfValue('first_name')" />
+    </div>
+    <div class="company-basic-info">
+      <h1 class="company-name">Vlasnik, {{ getAcfValue('first_name') }} {{ getAcfValue('last_name') || 'Ime vlasnika kompanije ne moze biti prikazano' }}</h1>
+      <div class="company-status">
+        <span class="status-badge" [ngClass]="getCompanyStatusClass()">
+          {{ getCompanyStatus() }}
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Company Description -->
+  <div class="company-description">
+    <h3>O kompaniji</h3>
+    <div class="description-content">
+      <p *ngIf="showFullInfo">{{ getAcfValue('company_about', 'Nema dostupnog opisa.') }}</p>
+      <p *ngIf="!showFullInfo" class="blurred-content">{{ getBlurredText(getAcfValue('company_about')) }}</p>
+    </div>
+  </div>
+
+  <!-- What Company Offers -->
+  <div class="company-offers" *ngIf="getAcfValue('company_offers')">
+    <h3>Šta nudimo</h3>
+    <div class="offers-content">
+      <p *ngIf="!blurOffersAndBuying">{{ getAcfValue('company_offers') }}</p>
+      <p *ngIf="blurOffersAndBuying" class="blurred-content">{{ getBlurredText(getAcfValue('company_offers')) }}</p>
+    </div>
+  </div>
+
+  <!-- What Company Seeks -->
+  <div class="company-buying" *ngIf="getAcfValue('company_buying')">
+    <h3>Šta tražimo</h3>
+    <div class="buying-content">
+      <p *ngIf="!blurOffersAndBuying">{{ getAcfValue('company_buying') }}</p>
+      <p *ngIf="blurOffersAndBuying" class="blurred-content">{{ getBlurredText(getAcfValue('company_buying')) }}</p>
+    </div>
+  </div>
+
+  <!-- Company Address (only if showAddress is true) -->
+  <div class="company-address" *ngIf="showAddress && getFormattedAddress()">
+    <h3>Adresa</h3>
+    <p class="address-text">
+      <i class="flaticon-pin"></i>
+      {{ getFormattedAddress() }}
+    </p>
+  </div>
+
+  <!-- Working Hours (Always visible for all users) -->
+  <div class="working-hours">
+    <h3>Radno vreme</h3>
+    <div class="hours-content">
+      <!-- Show hours list if working hours exist -->
+      <div class="hours-list" *ngIf="hasWorkingHours()">
+        <div class="hour-item" *ngFor="let hour of getWorkingHoursList(); trackBy: trackByDay">
+          <span class="day">{{ hour.day }}</span>
+          <span class="time" [ngClass]="{'closed': hour.hours === 'Zatvoreno'}">{{ hour.hours }}</span>
+        </div>
+      </div>
+      <!-- Show message if no working hours added -->
+      <div class="no-hours-message" *ngIf="!hasWorkingHours()">
+        <i class="flaticon-calendar"></i>
+        <p>Kompanija nije dodala radno vreme</p>
+      </div>
+    </div>
+  </div>
+</div>
